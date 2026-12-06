@@ -3534,10 +3534,13 @@ function uctParamResetNothing(input, output, context) {
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300003_R-230000301" IndentLevel="1" HelpContext="NTC-Meldung" />
                     <!-- 温度对象按"NTC 路数"显示：0 路时一个都不出现，选 2 路就只有
                      NTC1/NTC2 两个对象。对象本身仍在对象表里（ETS 不能动态增删
-                     对象），只是不在这里列出。 -->
+                     对象），只是不在这里列出。
+                     ETS 的 when/test 支持"值"、"!=值"、">值"和空格分隔的值列表，
+                     但**不支持 "1-4" 这种区间写法**（ETS 会抛 FormatException，
+                     所以这里用列表）。 -->
                     <!-- choose NTC_Channels 'NTC 路数'-->
                     <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
-                      <when test="1-4">
+                      <when test="1 2 3 4">
                         <!-- ComObjectRefRef NTC_Ntc1 'NTC1 温度'-->
                         <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-60_R-230000101" HelpContext="NTC-Meldung" />
                         <!-- KO: NTC1 温度 -->
@@ -3545,7 +3548,7 @@ function uctParamResetNothing(input, output, context) {
                     </choose>
                     <!-- choose NTC_Channels 'NTC 路数'-->
                     <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
-                      <when test="2-4">
+                      <when test="2 3 4">
                         <!-- ComObjectRefRef NTC_Ntc2 'NTC2 温度'-->
                         <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-61_R-230000201" HelpContext="NTC-Meldung" />
                         <!-- KO: NTC2 温度 -->
@@ -3553,7 +3556,7 @@ function uctParamResetNothing(input, output, context) {
                     </choose>
                     <!-- choose NTC_Channels 'NTC 路数'-->
                     <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
-                      <when test="3-4">
+                      <when test="3 4">
                         <!-- ComObjectRefRef NTC_Ntc3 'NTC3 温度'-->
                         <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-62_R-230000301" HelpContext="NTC-Meldung" />
                         <!-- KO: NTC3 温度 -->
@@ -3576,13 +3579,13 @@ function uctParamResetNothing(input, output, context) {
       </ApplicationPrograms>
       <Baggages>
         <Baggage TargetPath="A6\08" Name="ets.png" Id="M-00FA_BG-A6.5C08-ets.2Epng">
-          <FileInfo TimeInfo="2026-12-06T13:34:10.1874669Z" />
+          <FileInfo TimeInfo="2026-12-06T13:50:13.7999445Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Help_cn.zip" Id="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T13:34:10.6748525Z" />
+          <FileInfo TimeInfo="2026-12-06T13:50:14.2010965Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Icons.zip" Id="M-00FA_BG-A6.5C08-Icons.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T13:34:11.0756112Z" />
+          <FileInfo TimeInfo="2026-12-06T13:50:14.5682651Z" />
         </Baggage>
       </Baggages>
       <Hardware>

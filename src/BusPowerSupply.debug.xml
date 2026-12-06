@@ -13,7 +13,7 @@
         <ApplicationProgram Id="M-00FA_A-AF08-0A-0000" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="SC-BusPowerSupply" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de-DE" DynamicTableManagement="false" Linkable="true" MinEtsVersion="5.0" ContextHelpFile="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip" IconFile="M-00FA_BG-A6.5C08-Icons.2Ezip" IPConfig="Custom" ApplicationNumber="44808" ApplicationVersion="10" ReplacesVersions="9 8 7 6 5 0">
           <Static>
             <Code>
-              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="206" LoadStateMachine="4" />
+              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="207" LoadStateMachine="4" />
             </Code>
             <ParameterTypes>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector" Name="ModuleSelector">
@@ -90,7 +90,7 @@
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-KONumber" Name="KONumber">
                 <!-- 可用 KO 数量由当前应用决定 -->
-                <TypeNumber SizeInBit="15" Type="unsignedInt" minInclusive="1" maxInclusive="40" />
+                <TypeNumber SizeInBit="15" Type="unsignedInt" minInclusive="1" maxInclusive="63" />
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ValueDpt1" Name="ValueDpt1">
                 <TypeRestriction Base="Value" SizeInBit="8">
@@ -590,6 +590,17 @@
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-NtcAlarm" Name="NtcAlarm">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="40" maxInclusive="120" />
               </ParameterType>
+              <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval" Name="NtcSendInterval">
+                <TypeRestriction Base="Value" SizeInBit="3">
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-0" Text="不发送" Value="0" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-1" Text="10 秒" Value="1" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-2" Text="30 秒" Value="2" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-3" Text="1 分钟" Value="3" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-4" Text="5 分钟" Value="4" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-5" Text="15 分钟" Value="5" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-6" Text="30 分钟" Value="6" />
+                </TypeRestriction>
+              </ParameterType>
             </ParameterTypes>
             <Parameters>
               <Parameter Id="M-00FA_A-AF08-0A-0000_P-1000001" Name="BASE_ETS" ParameterType="M-00FA_A-AF08-0A-0000_PT-ETS" Text="ETS" Access="Read" Value="" />
@@ -845,11 +856,12 @@
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200002" Name="DSP_BacklightTimeout" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout" Offset="0" BitOffset="1" Text="背光超时" Value="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200003" Name="DSP_Brightness" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayBrightness" Offset="1" BitOffset="0" Text="背光亮度" Value="100" SuffixText="%" />
               </Union>
-              <Union SizeInBit="16">
+              <Union SizeInBit="24">
                 <!-- Union 9 -->
                 <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="204" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300001" Name="NTC_Channels" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcChannels" Offset="0" BitOffset="0" Text="NTC 路数" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300002" Name="NTC_AlarmC" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcAlarm" Offset="1" BitOffset="0" Text="过温告警阈值" Value="85" SuffixText="℃" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300003" Name="NTC_SendInterval" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval" Offset="2" BitOffset="0" Text="周期性上报" Value="0" />
               </Union>
             </Parameters>
             <ParameterRefs>
@@ -1026,6 +1038,7 @@
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2200003_R-220000301" RefId="M-00FA_A-AF08-0A-0000_UP-2200003" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101" RefId="M-00FA_A-AF08-0A-0000_UP-2300001" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2300002_R-230000201" RefId="M-00FA_A-AF08-0A-0000_UP-2300002" />
+              <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2300003_R-230000301" RefId="M-00FA_A-AF08-0A-0000_UP-2300003" />
             </ParameterRefs>
             <ParameterCalculations>
               <ParameterCalculation Id="M-00FA_A-AF08-0A-0000_PC-9900001" Language="JavaScript" Name="UCT_UctImportParamReset" LRTransformationFunc="uctParamResetResult" RLTransformationFunc="uctParamResetNothing">
@@ -1140,6 +1153,10 @@
               <ComObject Id="M-00FA_A-AF08-0A-0000_O-38" Name="BPS_AuxLoad" Number="38" ObjectSize="1 Byte" Text="辅助电源负载" FunctionText="状态" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-5-1" />
               <ComObject Id="M-00FA_A-AF08-0A-0000_O-39" Name="BPS_AuxReset" Number="39" ObjectSize="1 Bit" Text="辅助电源复位" FunctionText="触发" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-1-1" />
               <ComObject Id="M-00FA_A-AF08-0A-0000_O-40" Name="BUZ_Mute" Number="40" ObjectSize="1 Bit" Text="蜂鸣器静音" FunctionText="输入" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Enabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-1-1" />
+              <ComObject Id="M-00FA_A-AF08-0A-0000_O-60" Name="NTC_Ntc1" Number="60" ObjectSize="2 Bytes" Text="NTC1 温度" FunctionText="状态" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-9-1" />
+              <ComObject Id="M-00FA_A-AF08-0A-0000_O-61" Name="NTC_Ntc2" Number="61" ObjectSize="2 Bytes" Text="NTC2 温度" FunctionText="状态" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-9-1" />
+              <ComObject Id="M-00FA_A-AF08-0A-0000_O-62" Name="NTC_Ntc3" Number="62" ObjectSize="2 Bytes" Text="NTC3 温度" FunctionText="状态" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-9-1" />
+              <ComObject Id="M-00FA_A-AF08-0A-0000_O-63" Name="NTC_Ntc4" Number="63" ObjectSize="2 Bytes" Text="NTC4 温度" FunctionText="状态" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" ReadOnInitFlagLocked="true" DatapointType="DPST-9-1" />
             </ComObjectTable>
             <ComObjectRefs>
               <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-1_R-100000101" RefId="M-00FA_A-AF08-0A-0000_O-1" ObjectSize="1 Bit" DatapointType="DPST-1-2" />
@@ -1175,6 +1192,10 @@
               <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-38_R-200001901" RefId="M-00FA_A-AF08-0A-0000_O-38" />
               <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-39_R-200002001" RefId="M-00FA_A-AF08-0A-0000_O-39" />
               <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-40_R-210000101" RefId="M-00FA_A-AF08-0A-0000_O-40" />
+              <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-60_R-230000101" RefId="M-00FA_A-AF08-0A-0000_O-60" />
+              <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-61_R-230000201" RefId="M-00FA_A-AF08-0A-0000_O-61" />
+              <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-62_R-230000301" RefId="M-00FA_A-AF08-0A-0000_O-62" />
+              <ComObjectRef Id="M-00FA_A-AF08-0A-0000_O-63_R-230000401" RefId="M-00FA_A-AF08-0A-0000_O-63" />
             </ComObjectRefs>
             <AddressTable MaxEntries="2047" />
             <AssociationTable MaxEntries="2047" />
@@ -1185,11 +1206,11 @@
                 </LdCtrlCompareProp>
               </LoadProcedure>
               <LoadProcedure MergeId="2">
-                <LdCtrlRelSegment LsmIdx="4" Size="206" Mode="1" Fill="0" AppliesTo="full" />
-                <LdCtrlRelSegment LsmIdx="4" Size="206" Mode="0" Fill="0" AppliesTo="par" />
+                <LdCtrlRelSegment LsmIdx="4" Size="207" Mode="1" Fill="0" AppliesTo="full" />
+                <LdCtrlRelSegment LsmIdx="4" Size="207" Mode="0" Fill="0" AppliesTo="par" />
               </LoadProcedure>
               <LoadProcedure MergeId="4">
-                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="206" Verify="true" AppliesTo="full,par" />
+                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="207" Verify="true" AppliesTo="full,par" />
               </LoadProcedure>
               <LoadProcedure MergeId="7">
                 <LdCtrlLoadImageProp ObjIdx="4" PropId="27" />
@@ -1236,10 +1257,10 @@ var uctChannelParams = {
     "defaults": [1,0,100]
     }},
 "NTC": {
-  "version": 0x1,
+  "version": 0x2,
   "share": {
-    "names": ["Channels","AlarmC"],
-    "defaults": [1,85]
+    "names": ["Channels","AlarmC","SendInterval"],
+    "defaults": [1,85,0]
     }}
 };
 
@@ -2607,7 +2628,7 @@ function uctParamResetNothing(input, output, context) {
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-36" Text="0.2" Cell="3,4" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-37" Text="0.1" Cell="4,4" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-38" Text="0.1" Cell="5,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="0.1" Cell="6,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="0.2" Cell="6,4" />
                 </ParameterBlock>
                 <!-- 以下参数始终隐藏 -->
                 <!-- ParameterRefRef BASE_ShowModuleSyncButton '显示“模块对账”按钮？'-->
@@ -3514,14 +3535,29 @@ function uctParamResetNothing(input, output, context) {
               <when test="1">
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-NTC" Number="NTC" Name="NTC_Main" Text="NTC 温度检测" Icon="thermometer" HelpContext="NTC-Allgemein">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-42" Name="NTC_NtcSettings" Text="NTC 温度检测" Icon="thermometer" ShowInComObjectTree="true" HelpContext="NTC-Allgemein">
-                    <!--Replaced %ModuleVersion% by '0.1'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-119" Text="NTC 温度检测 版本 0.1" UIHint="Headline" />
+                    <!--Replaced %ModuleVersion% by '0.2'-->
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-119" Text="NTC 温度检测 版本 0.2" UIHint="Headline" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-120" Text="" UIHint="HorizontalRuler" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-121" Text="传感器" UIHint="Headline" />
                     <!-- ParameterRefRef NTC_Channels 'NTC 路数'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101" IndentLevel="1" HelpContext="NTC-Kanaele" />
                     <!-- ParameterRefRef NTC_AlarmC '过温告警阈值'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300002_R-230000201" IndentLevel="1" HelpContext="NTC-Alarm" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-122" Text="通信对象" UIHint="Headline" />
+                    <!-- ParameterRefRef NTC_SendInterval '周期性上报'-->
+                    <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300003_R-230000301" IndentLevel="1" HelpContext="NTC-Meldung" />
+                    <!-- ComObjectRefRef NTC_Ntc1 'NTC1 温度'-->
+                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-60_R-230000101" HelpContext="NTC-Meldung" />
+                    <!-- KO: NTC1 温度 -->
+                    <!-- ComObjectRefRef NTC_Ntc2 'NTC2 温度'-->
+                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-61_R-230000201" HelpContext="NTC-Meldung" />
+                    <!-- KO: NTC2 温度 -->
+                    <!-- ComObjectRefRef NTC_Ntc3 'NTC3 温度'-->
+                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-62_R-230000301" HelpContext="NTC-Meldung" />
+                    <!-- KO: NTC3 温度 -->
+                    <!-- ComObjectRefRef NTC_Ntc4 'NTC4 温度'-->
+                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-63_R-230000401" HelpContext="NTC-Meldung" />
+                    <!-- KO: NTC4 温度 -->
                   </ParameterBlock>
                 </Channel>
               </when>
@@ -3531,13 +3567,13 @@ function uctParamResetNothing(input, output, context) {
       </ApplicationPrograms>
       <Baggages>
         <Baggage TargetPath="A6\08" Name="ets.png" Id="M-00FA_BG-A6.5C08-ets.2Epng">
-          <FileInfo TimeInfo="2026-12-06T12:21:02.4417264Z" />
+          <FileInfo TimeInfo="2026-12-06T12:52:54.2360131Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Help_cn.zip" Id="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T12:21:02.9081104Z" />
+          <FileInfo TimeInfo="2026-12-06T12:52:54.5988880Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Icons.zip" Id="M-00FA_BG-A6.5C08-Icons.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T12:21:03.3683433Z" />
+          <FileInfo TimeInfo="2026-12-06T12:52:54.9070829Z" />
         </Baggage>
       </Baggages>
       <Hardware>

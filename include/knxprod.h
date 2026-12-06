@@ -20,15 +20,15 @@
 #define MAIN_ApplicationNumber 8
 #define MAIN_ApplicationVersion 10
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 206
-#define MAIN_MaxKoNumber 40
+#define MAIN_ParameterSize 207
+#define MAIN_MaxKoNumber 63
 #define MAIN_OrderNumber "OpenKnxBusPowerSupply"
 #define BASE_ModuleVersion 25
 #define UCT_ModuleVersion 5
 #define BPS_ModuleVersion 2
 #define BUZ_ModuleVersion 1
 #define DSP_ModuleVersion 1
-#define NTC_ModuleVersion 1
+#define NTC_ModuleVersion 2
 // Parameter with single occurrence
 
 
@@ -806,11 +806,30 @@
 #define     NTC_ChannelsMask 0xE0
 #define     NTC_ChannelsShift 5
 #define NTC_AlarmC                              205      // uint8_t
+#define NTC_SendInterval                        206      // 3 Bits, Bit 7-5
+#define     NTC_SendIntervalMask 0xE0
+#define     NTC_SendIntervalShift 5
 
 // NTC 路数
 #define ParamNTC_Channels                            ((knx.paramByte(NTC_Channels) & NTC_ChannelsMask) >> NTC_ChannelsShift)
 // 过温告警阈值
 #define ParamNTC_AlarmC                              (knx.paramByte(NTC_AlarmC))
+// 周期性上报
+#define ParamNTC_SendInterval                        ((knx.paramByte(NTC_SendInterval) & NTC_SendIntervalMask) >> NTC_SendIntervalShift)
+
+#define NTC_KoNtc1 60
+#define NTC_KoNtc2 61
+#define NTC_KoNtc3 62
+#define NTC_KoNtc4 63
+
+// NTC1 温度
+#define KoNTC_Ntc1                                (knx.getGroupObject(NTC_KoNtc1))
+// NTC2 温度
+#define KoNTC_Ntc2                                (knx.getGroupObject(NTC_KoNtc2))
+// NTC3 温度
+#define KoNTC_Ntc3                                (knx.getGroupObject(NTC_KoNtc3))
+// NTC4 温度
+#define KoNTC_Ntc4                                (knx.getGroupObject(NTC_KoNtc4))
 
 
 // enumeration types

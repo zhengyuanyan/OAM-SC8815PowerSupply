@@ -51,6 +51,7 @@
 
   <op:define prefix="NTC"
     share="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml"
+    KoSingleOffset="60"
     ModuleType="23">
     <op:verify File="../lib/OFM-NtcSensor/library.json" ModuleVersion="%NTC_VerifyVersion%" />
   </op:define>

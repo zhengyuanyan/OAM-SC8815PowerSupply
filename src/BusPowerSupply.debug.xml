@@ -13,7 +13,7 @@
         <ApplicationProgram Id="M-00FA_A-AF08-0A-0000" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="SC-BusPowerSupply" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de-DE" DynamicTableManagement="false" Linkable="true" MinEtsVersion="5.0" ContextHelpFile="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip" IconFile="M-00FA_BG-A6.5C08-Icons.2Ezip" IPConfig="Custom" ApplicationNumber="44808" ApplicationVersion="10" ReplacesVersions="9 8 7 6 5 0">
           <Static>
             <Code>
-              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="207" LoadStateMachine="4" />
+              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="210" LoadStateMachine="4" />
             </Code>
             <ParameterTypes>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector" Name="ModuleSelector">
@@ -567,13 +567,7 @@
                 </TypeRestriction>
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout" Name="DisplayTimeout">
-                <TypeRestriction Base="Value" SizeInBit="3">
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout_EN-0" Text="常亮（不关背光）" Value="0" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout_EN-1" Text="10 秒" Value="1" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout_EN-2" Text="30 秒" Value="2" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout_EN-3" Text="60 秒" Value="3" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout_EN-4" Text="5 分钟" Value="4" />
-                </TypeRestriction>
+                <TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="0" maxInclusive="3600" />
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-DisplayBrightness" Name="DisplayBrightness">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="10" maxInclusive="100" />
@@ -591,15 +585,7 @@
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="40" maxInclusive="120" />
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval" Name="NtcSendInterval">
-                <TypeRestriction Base="Value" SizeInBit="3">
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-0" Text="不发送" Value="0" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-1" Text="10 秒" Value="1" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-2" Text="30 秒" Value="2" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-3" Text="1 分钟" Value="3" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-4" Text="5 分钟" Value="4" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-5" Text="15 分钟" Value="5" />
-                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval_EN-6" Text="30 分钟" Value="6" />
-                </TypeRestriction>
+                <TypeNumber SizeInBit="16" Type="unsignedInt" minInclusive="0" maxInclusive="65534" />
               </ParameterType>
             </ParameterTypes>
             <Parameters>
@@ -849,19 +835,19 @@
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2100034" Name="BUZ_AuxInputHighRhythm" ParameterType="M-00FA_A-AF08-0A-0000_PT-BuzzerRhythm" Offset="11" BitOffset="0" Text="报警节奏" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2100035" Name="BUZ_AuxInputLowRhythm" ParameterType="M-00FA_A-AF08-0A-0000_PT-BuzzerRhythm" Offset="11" BitOffset="3" Text="报警节奏" Value="1" />
               </Union>
-              <Union SizeInBit="16">
+              <Union SizeInBit="32">
                 <!-- Union 8 -->
                 <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="202" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200001" Name="DSP_Enabled" ParameterType="M-00FA_A-AF08-0A-0000_PT-OnOffYesNo" Offset="0" BitOffset="0" Text="启用显示屏" Value="1" />
-                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200002" Name="DSP_BacklightTimeout" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout" Offset="0" BitOffset="1" Text="背光超时" Value="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200003" Name="DSP_Brightness" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayBrightness" Offset="1" BitOffset="0" Text="背光亮度" Value="100" SuffixText="%" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200002" Name="DSP_BacklightTimeout" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout" Offset="2" BitOffset="0" Text="背光超时（0 = 常亮）" Value="0" SuffixText="s" />
               </Union>
-              <Union SizeInBit="24">
+              <Union SizeInBit="32">
                 <!-- Union 9 -->
-                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="204" BitOffset="0" />
+                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="206" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300001" Name="NTC_Channels" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcChannels" Offset="0" BitOffset="0" Text="NTC 路数" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300002" Name="NTC_AlarmC" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcAlarm" Offset="1" BitOffset="0" Text="过温告警阈值" Value="85" SuffixText="℃" />
-                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300003" Name="NTC_SendInterval" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval" Offset="2" BitOffset="0" Text="周期性上报" Value="0" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300003" Name="NTC_SendInterval" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcSendInterval" Offset="2" BitOffset="0" Text="周期性上报（0 = 不发送）" Value="0" SuffixText="s" />
               </Union>
             </Parameters>
             <ParameterRefs>
@@ -1206,11 +1192,11 @@
                 </LdCtrlCompareProp>
               </LoadProcedure>
               <LoadProcedure MergeId="2">
-                <LdCtrlRelSegment LsmIdx="4" Size="207" Mode="1" Fill="0" AppliesTo="full" />
-                <LdCtrlRelSegment LsmIdx="4" Size="207" Mode="0" Fill="0" AppliesTo="par" />
+                <LdCtrlRelSegment LsmIdx="4" Size="210" Mode="1" Fill="0" AppliesTo="full" />
+                <LdCtrlRelSegment LsmIdx="4" Size="210" Mode="0" Fill="0" AppliesTo="par" />
               </LoadProcedure>
               <LoadProcedure MergeId="4">
-                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="207" Verify="true" AppliesTo="full,par" />
+                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="210" Verify="true" AppliesTo="full,par" />
               </LoadProcedure>
               <LoadProcedure MergeId="7">
                 <LdCtrlLoadImageProp ObjIdx="4" PropId="27" />
@@ -1251,13 +1237,13 @@ var uctChannelParams = {
     "defaults": [1,30,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
     }},
 "DSP": {
-  "version": 0x1,
+  "version": 0x2,
   "share": {
-    "names": ["Enabled","BacklightTimeout","Brightness"],
-    "defaults": [1,0,100]
+    "names": ["Enabled","Brightness","BacklightTimeout"],
+    "defaults": [1,100,0]
     }},
 "NTC": {
-  "version": 0x2,
+  "version": 0x3,
   "share": {
     "names": ["Channels","AlarmC","SendInterval"],
     "defaults": [1,85,0]
@@ -2627,8 +2613,8 @@ function uctParamResetNothing(input, output, context) {
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-35" Text="0.5" Cell="2,4" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-36" Text="0.2" Cell="3,4" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-37" Text="0.1" Cell="4,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-38" Text="0.1" Cell="5,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="0.2" Cell="6,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-38" Text="0.2" Cell="5,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="0.3" Cell="6,4" />
                 </ParameterBlock>
                 <!-- 以下参数始终隐藏 -->
                 <!-- ParameterRefRef BASE_ShowModuleSyncButton '显示“模块对账”按钮？'-->
@@ -3516,15 +3502,15 @@ function uctParamResetNothing(input, output, context) {
               <when test="1">
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-DSP" Number="DSP" Name="DSP_Main" Text="电源显示屏" Icon="remote-desktop" HelpContext="DSP-Anzeige">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-41" Name="DSP_DisplaySettings" Text="电源显示屏" Icon="remote-desktop" ShowInComObjectTree="true" HelpContext="DSP-Anzeige">
-                    <!--Replaced %ModuleVersion% by '0.1'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-116" Text="电源显示屏 版本 0.1" UIHint="Headline" />
+                    <!--Replaced %ModuleVersion% by '0.2'-->
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-116" Text="电源显示屏 版本 0.2" UIHint="Headline" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-117" Text="" UIHint="HorizontalRuler" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-118" Text="屏幕" UIHint="Headline" />
                     <!-- ParameterRefRef DSP_Enabled '启用显示屏'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2200001_R-220000101" IndentLevel="1" HelpContext="DSP-Anzeige" />
                     <!-- ParameterRefRef DSP_Brightness '背光亮度'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2200003_R-220000301" IndentLevel="1" HelpContext="DSP-Helligkeit" />
-                    <!-- ParameterRefRef DSP_BacklightTimeout '背光超时'-->
+                    <!-- ParameterRefRef DSP_BacklightTimeout '背光超时（0 = 常亮）'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2200002_R-220000201" IndentLevel="1" HelpContext="DSP-Backlight-Timeout" />
                   </ParameterBlock>
                 </Channel>
@@ -3535,8 +3521,8 @@ function uctParamResetNothing(input, output, context) {
               <when test="1">
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-NTC" Number="NTC" Name="NTC_Main" Text="NTC 温度检测" Icon="thermometer" HelpContext="NTC-Allgemein">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-42" Name="NTC_NtcSettings" Text="NTC 温度检测" Icon="thermometer" ShowInComObjectTree="true" HelpContext="NTC-Allgemein">
-                    <!--Replaced %ModuleVersion% by '0.2'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-119" Text="NTC 温度检测 版本 0.2" UIHint="Headline" />
+                    <!--Replaced %ModuleVersion% by '0.3'-->
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-119" Text="NTC 温度检测 版本 0.3" UIHint="Headline" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-120" Text="" UIHint="HorizontalRuler" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-121" Text="传感器" UIHint="Headline" />
                     <!-- ParameterRefRef NTC_Channels 'NTC 路数'-->
@@ -3544,20 +3530,43 @@ function uctParamResetNothing(input, output, context) {
                     <!-- ParameterRefRef NTC_AlarmC '过温告警阈值'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300002_R-230000201" IndentLevel="1" HelpContext="NTC-Alarm" />
                     <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-122" Text="通信对象" UIHint="Headline" />
-                    <!-- ParameterRefRef NTC_SendInterval '周期性上报'-->
+                    <!-- ParameterRefRef NTC_SendInterval '周期性上报（0 = 不发送）'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300003_R-230000301" IndentLevel="1" HelpContext="NTC-Meldung" />
-                    <!-- ComObjectRefRef NTC_Ntc1 'NTC1 温度'-->
-                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-60_R-230000101" HelpContext="NTC-Meldung" />
-                    <!-- KO: NTC1 温度 -->
-                    <!-- ComObjectRefRef NTC_Ntc2 'NTC2 温度'-->
-                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-61_R-230000201" HelpContext="NTC-Meldung" />
-                    <!-- KO: NTC2 温度 -->
-                    <!-- ComObjectRefRef NTC_Ntc3 'NTC3 温度'-->
-                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-62_R-230000301" HelpContext="NTC-Meldung" />
-                    <!-- KO: NTC3 温度 -->
-                    <!-- ComObjectRefRef NTC_Ntc4 'NTC4 温度'-->
-                    <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-63_R-230000401" HelpContext="NTC-Meldung" />
-                    <!-- KO: NTC4 温度 -->
+                    <!-- 温度对象按"NTC 路数"显示：0 路时一个都不出现，选 2 路就只有
+                     NTC1/NTC2 两个对象。对象本身仍在对象表里（ETS 不能动态增删
+                     对象），只是不在这里列出。 -->
+                    <!-- choose NTC_Channels 'NTC 路数'-->
+                    <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
+                      <when test="1-4">
+                        <!-- ComObjectRefRef NTC_Ntc1 'NTC1 温度'-->
+                        <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-60_R-230000101" HelpContext="NTC-Meldung" />
+                        <!-- KO: NTC1 温度 -->
+                      </when>
+                    </choose>
+                    <!-- choose NTC_Channels 'NTC 路数'-->
+                    <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
+                      <when test="2-4">
+                        <!-- ComObjectRefRef NTC_Ntc2 'NTC2 温度'-->
+                        <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-61_R-230000201" HelpContext="NTC-Meldung" />
+                        <!-- KO: NTC2 温度 -->
+                      </when>
+                    </choose>
+                    <!-- choose NTC_Channels 'NTC 路数'-->
+                    <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
+                      <when test="3-4">
+                        <!-- ComObjectRefRef NTC_Ntc3 'NTC3 温度'-->
+                        <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-62_R-230000301" HelpContext="NTC-Meldung" />
+                        <!-- KO: NTC3 温度 -->
+                      </when>
+                    </choose>
+                    <!-- choose NTC_Channels 'NTC 路数'-->
+                    <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101">
+                      <when test="4">
+                        <!-- ComObjectRefRef NTC_Ntc4 'NTC4 温度'-->
+                        <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-63_R-230000401" HelpContext="NTC-Meldung" />
+                        <!-- KO: NTC4 温度 -->
+                      </when>
+                    </choose>
                   </ParameterBlock>
                 </Channel>
               </when>
@@ -3567,13 +3576,13 @@ function uctParamResetNothing(input, output, context) {
       </ApplicationPrograms>
       <Baggages>
         <Baggage TargetPath="A6\08" Name="ets.png" Id="M-00FA_BG-A6.5C08-ets.2Epng">
-          <FileInfo TimeInfo="2026-12-06T12:52:54.2360131Z" />
+          <FileInfo TimeInfo="2026-12-06T13:34:10.1874669Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Help_cn.zip" Id="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T12:52:54.5988880Z" />
+          <FileInfo TimeInfo="2026-12-06T13:34:10.6748525Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Icons.zip" Id="M-00FA_BG-A6.5C08-Icons.2Ezip">
-          <FileInfo TimeInfo="2026-12-06T12:52:54.9070829Z" />
+          <FileInfo TimeInfo="2026-12-06T13:34:11.0756112Z" />
         </Baggage>
       </Baggages>
       <Hardware>

@@ -5,5 +5,5 @@ f6111d3 v1 lib/knx https://github.com/OpenKNX/knx.git
 178f186 v1 lib/OFM-FileTransferModule https://github.com/OpenKNX/OFM-FileTransferModule.git
 c1f4cac main lib/OFM-SC8815PowerSupply https://github.com/zhengyuanyan/OFM-SC8815PowerSupply.git
 7f065e1 main lib/OFM-BuzzerAlert https://github.com/zhengyuanyan/OFM-BuzzerAlert.git
-cbc2fa0 main lib/OFM-PowerSupplyDisplay https://github.com/zhengyuanyan/OFM-PowerSupplyDisplay.git
-206e313 main lib/OFM-NtcSensor https://github.com/zhengyuanyan/OFM-NtcSensor.git
+1edacd4 main lib/OFM-PowerSupplyDisplay https://github.com/zhengyuanyan/OFM-PowerSupplyDisplay.git
+dd33542 main lib/OFM-NtcSensor https://github.com/zhengyuanyan/OFM-NtcSensor.git

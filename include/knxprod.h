@@ -20,15 +20,15 @@
 #define MAIN_ApplicationNumber 8
 #define MAIN_ApplicationVersion 10
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 207
+#define MAIN_ParameterSize 210
 #define MAIN_MaxKoNumber 63
 #define MAIN_OrderNumber "OpenKnxBusPowerSupply"
 #define BASE_ModuleVersion 25
 #define UCT_ModuleVersion 5
 #define BPS_ModuleVersion 2
 #define BUZ_ModuleVersion 1
-#define DSP_ModuleVersion 1
-#define NTC_ModuleVersion 2
+#define DSP_ModuleVersion 2
+#define NTC_ModuleVersion 3
 // Parameter with single occurrence
 
 
@@ -790,32 +790,28 @@
 #define DSP_Enabled                             202      // 1 Bit, Bit 7
 #define     DSP_EnabledMask 0x80
 #define     DSP_EnabledShift 7
-#define DSP_BacklightTimeout                    202      // 3 Bits, Bit 6-4
-#define     DSP_BacklightTimeoutMask 0x70
-#define     DSP_BacklightTimeoutShift 4
 #define DSP_Brightness                          203      // uint8_t
+#define DSP_BacklightTimeout                    204      // uint16_t
 
 // 启用显示屏
 #define ParamDSP_Enabled                             ((bool)(knx.paramByte(DSP_Enabled) & DSP_EnabledMask))
-// 背光超时
-#define ParamDSP_BacklightTimeout                    ((knx.paramByte(DSP_BacklightTimeout) & DSP_BacklightTimeoutMask) >> DSP_BacklightTimeoutShift)
 // 背光亮度
 #define ParamDSP_Brightness                          (knx.paramByte(DSP_Brightness))
+// 背光超时（0 = 常亮）
+#define ParamDSP_BacklightTimeout                    (knx.paramWord(DSP_BacklightTimeout))
 
-#define NTC_Channels                            204      // 3 Bits, Bit 7-5
+#define NTC_Channels                            206      // 3 Bits, Bit 7-5
 #define     NTC_ChannelsMask 0xE0
 #define     NTC_ChannelsShift 5
-#define NTC_AlarmC                              205      // uint8_t
-#define NTC_SendInterval                        206      // 3 Bits, Bit 7-5
-#define     NTC_SendIntervalMask 0xE0
-#define     NTC_SendIntervalShift 5
+#define NTC_AlarmC                              207      // uint8_t
+#define NTC_SendInterval                        208      // uint16_t
 
 // NTC 路数
 #define ParamNTC_Channels                            ((knx.paramByte(NTC_Channels) & NTC_ChannelsMask) >> NTC_ChannelsShift)
 // 过温告警阈值
 #define ParamNTC_AlarmC                              (knx.paramByte(NTC_AlarmC))
-// 周期性上报
-#define ParamNTC_SendInterval                        ((knx.paramByte(NTC_SendInterval) & NTC_SendIntervalMask) >> NTC_SendIntervalShift)
+// 周期性上报（0 = 不发送）
+#define ParamNTC_SendInterval                        (knx.paramWord(NTC_SendInterval))
 
 #define NTC_KoNtc1 60
 #define NTC_KoNtc2 61

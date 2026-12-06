@@ -49,5 +49,11 @@
     <op:verify File="../lib/OFM-PowerSupplyDisplay/library.json" ModuleVersion="%DSP_VerifyVersion%" />
   </op:define>
 
+  <op:define prefix="NTC"
+    share="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml"
+    ModuleType="23">
+    <op:verify File="../lib/OFM-NtcSensor/library.json" ModuleVersion="%NTC_VerifyVersion%" />
+  </op:define>
+
   <generate />
 </KNX>

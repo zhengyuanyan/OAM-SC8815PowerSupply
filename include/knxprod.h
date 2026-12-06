@@ -14,12 +14,13 @@
 #define ETS_ModuleId_BPS 3
 #define ETS_ModuleId_BUZ 4
 #define ETS_ModuleId_DSP 5
+#define ETS_ModuleId_NTC 6
 #define MAIN_FirmwareName "SC8815 - V10"
 #define MAIN_OpenKnxId 0xAF
 #define MAIN_ApplicationNumber 8
 #define MAIN_ApplicationVersion 10
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 203
+#define MAIN_ParameterSize 206
 #define MAIN_MaxKoNumber 40
 #define MAIN_OrderNumber "OpenKnxBusPowerSupply"
 #define BASE_ModuleVersion 25
@@ -27,6 +28,7 @@
 #define BPS_ModuleVersion 2
 #define BUZ_ModuleVersion 1
 #define DSP_ModuleVersion 1
+#define NTC_ModuleVersion 1
 // Parameter with single occurrence
 
 
@@ -102,6 +104,9 @@
 #define BASE_ModuleEnabled_DSP                   110      // 1 Bit, Bit 3
 #define     BASE_ModuleEnabled_DSPMask 0x08
 #define     BASE_ModuleEnabled_DSPShift 3
+#define BASE_ModuleEnabled_NTC                   110      // 1 Bit, Bit 2
+#define     BASE_ModuleEnabled_NTCMask 0x04
+#define     BASE_ModuleEnabled_NTCShift 2
 
 // 时间基准
 #define ParamBASE_StartupDelayBase                    ((knx.paramByte(BASE_StartupDelayBase) & BASE_StartupDelayBaseMask) >> BASE_StartupDelayBaseShift)
@@ -166,6 +171,8 @@
 #define ParamBASE_ModuleEnabled_BUZ                   ((bool)(knx.paramByte(BASE_ModuleEnabled_BUZ) & BASE_ModuleEnabled_BUZMask))
 // DSP
 #define ParamBASE_ModuleEnabled_DSP                   ((bool)(knx.paramByte(BASE_ModuleEnabled_DSP) & BASE_ModuleEnabled_DSPMask))
+// NTC
+#define ParamBASE_ModuleEnabled_NTC                   ((bool)(knx.paramByte(BASE_ModuleEnabled_NTC) & BASE_ModuleEnabled_NTCMask))
 
 #define BASE_KoHeartbeat 1
 #define BASE_KoTime 2
@@ -358,6 +365,9 @@
 #define     BPS_AuxLoadSendCyclicTimeMask 0x3FFF
 #define     BPS_AuxLoadSendCyclicTimeShift 0
 #define BPS_AuxResetTime                        188      // uint8_t
+#define BPS_RunLedBlink                         189      // 3 Bits, Bit 7-5
+#define     BPS_RunLedBlinkMask 0xE0
+#define     BPS_RunLedBlinkShift 5
 
 // 总线复位时间
 #define ParamBPS_ResetTime                           (knx.paramByte(BPS_ResetTime))
@@ -535,6 +545,8 @@
 #define ParamBPS_AuxLoadSendCyclicTimeMS             (paramDelay(knx.paramWord(BPS_AuxLoadSendCyclicTime)))
 // 辅助电源复位时间
 #define ParamBPS_AuxResetTime                        (knx.paramByte(BPS_AuxResetTime))
+// 系统运行指示灯闪烁时间
+#define ParamBPS_RunLedBlink                         ((knx.paramByte(BPS_RunLedBlink) & BPS_RunLedBlinkMask) >> BPS_RunLedBlinkShift)
 
 #define BPS_KoPowerSupply1Status 20
 #define BPS_KoPowerSupply2Status 21
@@ -598,106 +610,106 @@
 // 辅助电源复位
 #define KoBPS_AuxReset                            (knx.getGroupObject(BPS_KoAuxReset))
 
-#define BUZ_Enabled                             189      // 1 Bit, Bit 7
+#define BUZ_Enabled                             190      // 1 Bit, Bit 7
 #define     BUZ_EnabledMask 0x80
 #define     BUZ_EnabledShift 7
-#define BUZ_Frequency                           190      // 6 Bits, Bit 7-2
+#define BUZ_Frequency                           191      // 6 Bits, Bit 7-2
 #define     BUZ_FrequencyMask 0xFC
 #define     BUZ_FrequencyShift 2
-#define BUZ_BusSC8815NoAnswer                   191      // 1 Bit, Bit 7
+#define BUZ_BusSC8815NoAnswer                   192      // 1 Bit, Bit 7
 #define     BUZ_BusSC8815NoAnswerMask 0x80
 #define     BUZ_BusSC8815NoAnswerShift 7
-#define BUZ_BusINANoAnswer                      191      // 1 Bit, Bit 6
+#define BUZ_BusINANoAnswer                      192      // 1 Bit, Bit 6
 #define     BUZ_BusINANoAnswerMask 0x40
 #define     BUZ_BusINANoAnswerShift 6
-#define BUZ_BusTempNoAnswer                     191      // 1 Bit, Bit 5
+#define BUZ_BusTempNoAnswer                     192      // 1 Bit, Bit 5
 #define     BUZ_BusTempNoAnswerMask 0x20
 #define     BUZ_BusTempNoAnswerShift 5
-#define BUZ_BusVbusShort                        191      // 1 Bit, Bit 4
+#define BUZ_BusVbusShort                        192      // 1 Bit, Bit 4
 #define     BUZ_BusVbusShortMask 0x10
 #define     BUZ_BusVbusShortShift 4
-#define BUZ_BusOTP                              191      // 1 Bit, Bit 3
+#define BUZ_BusOTP                              192      // 1 Bit, Bit 3
 #define     BUZ_BusOTPMask 0x08
 #define     BUZ_BusOTPShift 3
-#define BUZ_BusOverCurrent                      191      // 1 Bit, Bit 2
+#define BUZ_BusOverCurrent                      192      // 1 Bit, Bit 2
 #define     BUZ_BusOverCurrentMask 0x04
 #define     BUZ_BusOverCurrentShift 2
-#define BUZ_BusInputHigh                        191      // 1 Bit, Bit 1
+#define BUZ_BusInputHigh                        192      // 1 Bit, Bit 1
 #define     BUZ_BusInputHighMask 0x02
 #define     BUZ_BusInputHighShift 1
-#define BUZ_BusInputLow                         191      // 1 Bit, Bit 0
+#define BUZ_BusInputLow                         192      // 1 Bit, Bit 0
 #define     BUZ_BusInputLowMask 0x01
 #define     BUZ_BusInputLowShift 0
-#define BUZ_AuxSC8815NoAnswer                   192      // 1 Bit, Bit 7
+#define BUZ_AuxSC8815NoAnswer                   193      // 1 Bit, Bit 7
 #define     BUZ_AuxSC8815NoAnswerMask 0x80
 #define     BUZ_AuxSC8815NoAnswerShift 7
-#define BUZ_AuxINANoAnswer                      192      // 1 Bit, Bit 6
+#define BUZ_AuxINANoAnswer                      193      // 1 Bit, Bit 6
 #define     BUZ_AuxINANoAnswerMask 0x40
 #define     BUZ_AuxINANoAnswerShift 6
-#define BUZ_AuxTempNoAnswer                     192      // 1 Bit, Bit 5
+#define BUZ_AuxTempNoAnswer                     193      // 1 Bit, Bit 5
 #define     BUZ_AuxTempNoAnswerMask 0x20
 #define     BUZ_AuxTempNoAnswerShift 5
-#define BUZ_AuxVbusShort                        192      // 1 Bit, Bit 4
+#define BUZ_AuxVbusShort                        193      // 1 Bit, Bit 4
 #define     BUZ_AuxVbusShortMask 0x10
 #define     BUZ_AuxVbusShortShift 4
-#define BUZ_AuxOTP                              192      // 1 Bit, Bit 3
+#define BUZ_AuxOTP                              193      // 1 Bit, Bit 3
 #define     BUZ_AuxOTPMask 0x08
 #define     BUZ_AuxOTPShift 3
-#define BUZ_AuxOverCurrent                      192      // 1 Bit, Bit 2
+#define BUZ_AuxOverCurrent                      193      // 1 Bit, Bit 2
 #define     BUZ_AuxOverCurrentMask 0x04
 #define     BUZ_AuxOverCurrentShift 2
-#define BUZ_AuxInputHigh                        192      // 1 Bit, Bit 1
+#define BUZ_AuxInputHigh                        193      // 1 Bit, Bit 1
 #define     BUZ_AuxInputHighMask 0x02
 #define     BUZ_AuxInputHighShift 1
-#define BUZ_AuxInputLow                         192      // 1 Bit, Bit 0
+#define BUZ_AuxInputLow                         193      // 1 Bit, Bit 0
 #define     BUZ_AuxInputLowMask 0x01
 #define     BUZ_AuxInputLowShift 0
-#define BUZ_BusSC8815NoAnswerRhythm             193      // 3 Bits, Bit 7-5
+#define BUZ_BusSC8815NoAnswerRhythm             194      // 3 Bits, Bit 7-5
 #define     BUZ_BusSC8815NoAnswerRhythmMask 0xE0
 #define     BUZ_BusSC8815NoAnswerRhythmShift 5
-#define BUZ_BusINANoAnswerRhythm                193      // 3 Bits, Bit 4-2
+#define BUZ_BusINANoAnswerRhythm                194      // 3 Bits, Bit 4-2
 #define     BUZ_BusINANoAnswerRhythmMask 0x1C
 #define     BUZ_BusINANoAnswerRhythmShift 2
-#define BUZ_BusTempNoAnswerRhythm               194      // 3 Bits, Bit 7-5
+#define BUZ_BusTempNoAnswerRhythm               195      // 3 Bits, Bit 7-5
 #define     BUZ_BusTempNoAnswerRhythmMask 0xE0
 #define     BUZ_BusTempNoAnswerRhythmShift 5
-#define BUZ_BusVbusShortRhythm                  194      // 3 Bits, Bit 4-2
+#define BUZ_BusVbusShortRhythm                  195      // 3 Bits, Bit 4-2
 #define     BUZ_BusVbusShortRhythmMask 0x1C
 #define     BUZ_BusVbusShortRhythmShift 2
-#define BUZ_BusOTPRhythm                        195      // 3 Bits, Bit 7-5
+#define BUZ_BusOTPRhythm                        196      // 3 Bits, Bit 7-5
 #define     BUZ_BusOTPRhythmMask 0xE0
 #define     BUZ_BusOTPRhythmShift 5
-#define BUZ_BusOverCurrentRhythm                195      // 3 Bits, Bit 4-2
+#define BUZ_BusOverCurrentRhythm                196      // 3 Bits, Bit 4-2
 #define     BUZ_BusOverCurrentRhythmMask 0x1C
 #define     BUZ_BusOverCurrentRhythmShift 2
-#define BUZ_BusInputHighRhythm                  196      // 3 Bits, Bit 7-5
+#define BUZ_BusInputHighRhythm                  197      // 3 Bits, Bit 7-5
 #define     BUZ_BusInputHighRhythmMask 0xE0
 #define     BUZ_BusInputHighRhythmShift 5
-#define BUZ_BusInputLowRhythm                   196      // 3 Bits, Bit 4-2
+#define BUZ_BusInputLowRhythm                   197      // 3 Bits, Bit 4-2
 #define     BUZ_BusInputLowRhythmMask 0x1C
 #define     BUZ_BusInputLowRhythmShift 2
-#define BUZ_AuxSC8815NoAnswerRhythm             197      // 3 Bits, Bit 7-5
+#define BUZ_AuxSC8815NoAnswerRhythm             198      // 3 Bits, Bit 7-5
 #define     BUZ_AuxSC8815NoAnswerRhythmMask 0xE0
 #define     BUZ_AuxSC8815NoAnswerRhythmShift 5
-#define BUZ_AuxINANoAnswerRhythm                197      // 3 Bits, Bit 4-2
+#define BUZ_AuxINANoAnswerRhythm                198      // 3 Bits, Bit 4-2
 #define     BUZ_AuxINANoAnswerRhythmMask 0x1C
 #define     BUZ_AuxINANoAnswerRhythmShift 2
-#define BUZ_AuxTempNoAnswerRhythm               198      // 3 Bits, Bit 7-5
+#define BUZ_AuxTempNoAnswerRhythm               199      // 3 Bits, Bit 7-5
 #define     BUZ_AuxTempNoAnswerRhythmMask 0xE0
 #define     BUZ_AuxTempNoAnswerRhythmShift 5
-#define BUZ_AuxVbusShortRhythm                  198      // 3 Bits, Bit 4-2
+#define BUZ_AuxVbusShortRhythm                  199      // 3 Bits, Bit 4-2
 #define     BUZ_AuxVbusShortRhythmMask 0x1C
 #define     BUZ_AuxVbusShortRhythmShift 2
-#define BUZ_AuxOTPRhythm                        199      // 3 Bits, Bit 7-5
+#define BUZ_AuxOTPRhythm                        200      // 3 Bits, Bit 7-5
 #define     BUZ_AuxOTPRhythmMask 0xE0
 #define     BUZ_AuxOTPRhythmShift 5
-#define BUZ_AuxOverCurrentRhythm                199      // 3 Bits, Bit 4-2
+#define BUZ_AuxOverCurrentRhythm                200      // 3 Bits, Bit 4-2
 #define     BUZ_AuxOverCurrentRhythmMask 0x1C
 #define     BUZ_AuxOverCurrentRhythmShift 2
-#define BUZ_AuxInputHighRhythm                  200      // 3 Bits, Bit 7-5
+#define BUZ_AuxInputHighRhythm                  201      // 3 Bits, Bit 7-5
 #define     BUZ_AuxInputHighRhythmMask 0xE0
 #define     BUZ_AuxInputHighRhythmShift 5
-#define BUZ_AuxInputLowRhythm                   200      // 3 Bits, Bit 4-2
+#define BUZ_AuxInputLowRhythm                   201      // 3 Bits, Bit 4-2
 #define     BUZ_AuxInputLowRhythmMask 0x1C
 #define     BUZ_AuxInputLowRhythmShift 2
 
@@ -775,13 +787,13 @@
 // 蜂鸣器静音
 #define KoBUZ_Mute                                (knx.getGroupObject(BUZ_KoMute))
 
-#define DSP_Enabled                             201      // 1 Bit, Bit 7
+#define DSP_Enabled                             202      // 1 Bit, Bit 7
 #define     DSP_EnabledMask 0x80
 #define     DSP_EnabledShift 7
-#define DSP_BacklightTimeout                    201      // 3 Bits, Bit 6-4
+#define DSP_BacklightTimeout                    202      // 3 Bits, Bit 6-4
 #define     DSP_BacklightTimeoutMask 0x70
 #define     DSP_BacklightTimeoutShift 4
-#define DSP_Brightness                          202      // uint8_t
+#define DSP_Brightness                          203      // uint8_t
 
 // 启用显示屏
 #define ParamDSP_Enabled                             ((bool)(knx.paramByte(DSP_Enabled) & DSP_EnabledMask))
@@ -789,6 +801,16 @@
 #define ParamDSP_BacklightTimeout                    ((knx.paramByte(DSP_BacklightTimeout) & DSP_BacklightTimeoutMask) >> DSP_BacklightTimeoutShift)
 // 背光亮度
 #define ParamDSP_Brightness                          (knx.paramByte(DSP_Brightness))
+
+#define NTC_Channels                            204      // 3 Bits, Bit 7-5
+#define     NTC_ChannelsMask 0xE0
+#define     NTC_ChannelsShift 5
+#define NTC_AlarmC                              205      // uint8_t
+
+// NTC 路数
+#define ParamNTC_Channels                            ((knx.paramByte(NTC_Channels) & NTC_ChannelsMask) >> NTC_ChannelsShift)
+// 过温告警阈值
+#define ParamNTC_AlarmC                              (knx.paramByte(NTC_AlarmC))
 
 
 // enumeration types

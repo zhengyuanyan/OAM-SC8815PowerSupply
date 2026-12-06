@@ -47,11 +47,32 @@
 
     #define OPENKNX_BPS_BUZZER_ALERT_PIN 29
 
-    // A/B 路输入电源供电状态（只读输入）：对应那一路正在供电时 = HIGH
+    // ---- NTC 温度检测（模块 OFM-NtcSensor，ETS 里选 0..4 路）----
+    // 每路一个 ADC 引脚；-1 = 该路未接，ETS 里也选不到。
+    // 本板 GPIO26 = ADC0 接 MOS 管 NTC；GPIO27/28 是 A/B 路输入状态、
+    // GPIO29 是蜂鸣器，都被占用，所以只有第 1 路可用。换板子时把可用引脚
+    // 填到 2..4 即可，模块会自动按"引脚 >= 0"的通道数裁剪 ETS 选择。
+    #define OPENKNX_BPS_NTC1_PIN 26
+    #define OPENKNX_BPS_NTC2_PIN -1
+    #define OPENKNX_BPS_NTC3_PIN -1
+    #define OPENKNX_BPS_NTC4_PIN -1
+
+    // 分压与 NTC 参数（各路共用）：3V3 -- R(series) --+-- NTC -- GND，ADC 取中间点
+    #define OPENKNX_BPS_NTC_SERIES_OHM 10000.0f
+    #define OPENKNX_BPS_NTC_R25_OHM 10000.0f
+    #define OPENKNX_BPS_NTC_BETA 3950.0f
+    #define OPENKNX_BPS_NTC_NOMINAL_C 25.0f
+    #define OPENKNX_BPS_NTC_VREF_MV 3300
+    // 1 = NTC 接 GND 侧（默认）；如果板子上 NTC 接 3V3 侧、电阻接 GND，改成 0
+    #define OPENKNX_BPS_NTC_ON_LOW_SIDE 1
+    // 设备还没下载 ETS 参数时用的过温阈值（下载后以 ETS 参数为准）
+    #define OPENKNX_BPS_NTC_ALARM_C 85.0f
+
+    // A/B 路输入电源供电状态（只读输入）：有效电平由对应的 *_ACTIVE_ON 宏指定
     #define OPENKNX_BPS_INPUT_A_POWER_STATUS_PIN 27
-    #define OPENKNX_BPS_INPUT_A_POWER_STATUS_ACTIVE_ON HIGH
+    #define OPENKNX_BPS_INPUT_A_POWER_STATUS_ACTIVE_ON LOW
     #define OPENKNX_BPS_INPUT_B_POWER_STATUS_PIN 28
-    #define OPENKNX_BPS_INPUT_B_POWER_STATUS_ACTIVE_ON HIGH
+    #define OPENKNX_BPS_INPUT_B_POWER_STATUS_ACTIVE_ON LOW
 
 
 

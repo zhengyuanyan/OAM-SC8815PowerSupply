@@ -13,7 +13,7 @@
         <ApplicationProgram Id="M-00FA_A-AF08-0A-0000" ProgramType="ApplicationProgram" MaskVersion="MV-07B0" Name="SC-BusPowerSupply" LoadProcedureStyle="MergedProcedure" PeiType="0" DefaultLanguage="de-DE" DynamicTableManagement="false" Linkable="true" MinEtsVersion="5.0" ContextHelpFile="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip" IconFile="M-00FA_BG-A6.5C08-Icons.2Ezip" IPConfig="Custom" ApplicationNumber="44808" ApplicationVersion="10" ReplacesVersions="9 8 7 6 5 0">
           <Static>
             <Code>
-              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="203" LoadStateMachine="4" />
+              <RelativeSegment Id="M-00FA_A-AF08-0A-0000_RS-04-00000" Name="Parameters" Offset="0" Size="206" LoadStateMachine="4" />
             </Code>
             <ParameterTypes>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector" Name="ModuleSelector">
@@ -23,6 +23,7 @@
                   <Enumeration Text="SC8815 电源" Value="1" Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector_EN-1" />
                   <Enumeration Text="蜂鸣器报警" Value="2" Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector_EN-2" />
                   <Enumeration Text="电源显示屏" Value="3" Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector_EN-3" />
+                  <Enumeration Text="NTC 温度检测" Value="4" Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelector_EN-4" />
                 </TypeRestriction>
               </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ModuleSelectorWithChannels" Name="ModuleSelectorWithChannels">
@@ -494,6 +495,15 @@
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-ResetTime" Name="ResetTime">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="1" maxInclusive="255" />
               </ParameterType>
+              <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink" Name="RunLedBlink">
+                <TypeRestriction Base="Value" SizeInBit="3">
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink_EN-0" Text="不运行" Value="0" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink_EN-1" Text="500 ms" Value="1" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink_EN-2" Text="1 s" Value="2" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink_EN-3" Text="2 s" Value="3" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-RunLedBlink_EN-4" Text="3 s" Value="4" />
+                </TypeRestriction>
+              </ParameterType>
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-MinimumChange" Name="MinimumChange">
                 <TypeNumber SizeInBit="16" Type="signedInt" minInclusive="0" maxInclusive="1000" />
               </ParameterType>
@@ -568,6 +578,18 @@
               <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-DisplayBrightness" Name="DisplayBrightness">
                 <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="10" maxInclusive="100" />
               </ParameterType>
+              <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels" Name="NtcChannels">
+                <TypeRestriction Base="Value" SizeInBit="3">
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels_EN-0" Text="不使用" Value="0" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels_EN-1" Text="1 路" Value="1" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels_EN-2" Text="2 路" Value="2" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels_EN-3" Text="3 路" Value="3" />
+                  <Enumeration Id="M-00FA_A-AF08-0A-0000_PT-NtcChannels_EN-4" Text="4 路" Value="4" />
+                </TypeRestriction>
+              </ParameterType>
+              <ParameterType Id="M-00FA_A-AF08-0A-0000_PT-NtcAlarm" Name="NtcAlarm">
+                <TypeNumber SizeInBit="8" Type="unsignedInt" minInclusive="40" maxInclusive="120" />
+              </ParameterType>
             </ParameterTypes>
             <Parameters>
               <Parameter Id="M-00FA_A-AF08-0A-0000_P-1000001" Name="BASE_ETS" ParameterType="M-00FA_A-AF08-0A-0000_PT-ETS" Text="ETS" Access="Read" Value="" />
@@ -638,6 +660,7 @@
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-0099820" Name="BASE_ModuleEnabled_BPS" ParameterType="M-00FA_A-AF08-0A-0000_PT-CheckBox" Offset="0" BitOffset="2" Text="SC8815 电源" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-0099821" Name="BASE_ModuleEnabled_BUZ" ParameterType="M-00FA_A-AF08-0A-0000_PT-CheckBox" Offset="0" BitOffset="3" Text="蜂鸣器报警" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-0099822" Name="BASE_ModuleEnabled_DSP" ParameterType="M-00FA_A-AF08-0A-0000_PT-CheckBox" Offset="0" BitOffset="4" Text="电源显示屏" Value="1" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-0099823" Name="BASE_ModuleEnabled_NTC" ParameterType="M-00FA_A-AF08-0A-0000_PT-CheckBox" Offset="0" BitOffset="5" Text="NTC 温度检测" Value="1" />
               </Union>
               <Parameter Id="M-00FA_A-AF08-0A-0000_P-9900100" Name="UCT_ImportInput" ParameterType="M-00FA_A-AF08-0A-0000_PT-TransferString" Text="传输字符串" Value="" />
               <Parameter Id="M-00FA_A-AF08-0A-0000_P-9900101" Name="UCT_ImportTarget" ParameterType="M-00FA_A-AF08-0A-0000_PT-ImportTarget" Text="导入目标" Value="255" />
@@ -664,7 +687,7 @@
                 <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="114" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2000001" Name="BPS_ResetTime" ParameterType="M-00FA_A-AF08-0A-0000_PT-ResetTime" Offset="0" BitOffset="0" Text="总线复位时间" Value="10" SuffixText="s" />
               </Union>
-              <Union SizeInBit="592">
+              <Union SizeInBit="600">
                 <!-- Union 6 -->
                 <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="115" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2000002" Name="BPS_PowerSupply1ChangeSend" ParameterType="M-00FA_A-AF08-0A-0000_PT-OnOffYesNo" Offset="0" BitOffset="0" Text="发送总线电源状态" Value="0" />
@@ -769,10 +792,14 @@
                      加这一个字节后 Union 由 584 -> 592 bit，后面模块（BUZ/DSP）的参数
                      由 producer 自动后移 1 字节。 -->
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2000074" Name="BPS_AuxResetTime" ParameterType="M-00FA_A-AF08-0A-0000_PT-ResetTime" Offset="73" BitOffset="0" Text="辅助电源复位时间" Value="10" SuffixText="s" />
+                <!-- ==== 系统运行指示灯闪烁时间（Offset 74 = 设备字节 189 bit 7..5）====
+                     两颗 SC8815 的 GPO 开漏输出都接运行指示灯，按这个时间心跳闪烁；
+                     0 = 不运行（灯不亮也不闪）。加这一个字节后 Union 由 592 -> 600 bit。 -->
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2000075" Name="BPS_RunLedBlink" ParameterType="M-00FA_A-AF08-0A-0000_PT-RunLedBlink" Offset="74" BitOffset="0" Text="系统运行指示灯闪烁时间" Value="2" />
               </Union>
               <Union SizeInBit="96">
                 <!-- Union 7 -->
-                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="189" BitOffset="0" />
+                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="190" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2100001" Name="BUZ_Enabled" ParameterType="M-00FA_A-AF08-0A-0000_PT-OnOffYesNo" Offset="0" BitOffset="0" Text="启用蜂鸣器报警" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2100003" Name="BUZ_Frequency" ParameterType="M-00FA_A-AF08-0A-0000_PT-BuzzerFrequency" Offset="1" BitOffset="0" Text="报警频率" Value="30" />
                 <!-- 总线侧故障点 (与 BpsFault 位定义一致) -->
@@ -813,10 +840,16 @@
               </Union>
               <Union SizeInBit="16">
                 <!-- Union 8 -->
-                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="201" BitOffset="0" />
+                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="202" BitOffset="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200001" Name="DSP_Enabled" ParameterType="M-00FA_A-AF08-0A-0000_PT-OnOffYesNo" Offset="0" BitOffset="0" Text="启用显示屏" Value="1" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200002" Name="DSP_BacklightTimeout" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayTimeout" Offset="0" BitOffset="1" Text="背光超时" Value="0" />
                 <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2200003" Name="DSP_Brightness" ParameterType="M-00FA_A-AF08-0A-0000_PT-DisplayBrightness" Offset="1" BitOffset="0" Text="背光亮度" Value="100" SuffixText="%" />
+              </Union>
+              <Union SizeInBit="16">
+                <!-- Union 9 -->
+                <Memory CodeSegment="M-00FA_A-AF08-0A-0000_RS-04-00000" Offset="204" BitOffset="0" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300001" Name="NTC_Channels" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcChannels" Offset="0" BitOffset="0" Text="NTC 路数" Value="1" />
+                <Parameter Id="M-00FA_A-AF08-0A-0000_UP-2300002" Name="NTC_AlarmC" ParameterType="M-00FA_A-AF08-0A-0000_PT-NtcAlarm" Offset="1" BitOffset="0" Text="过温告警阈值" Value="85" SuffixText="℃" />
               </Union>
             </Parameters>
             <ParameterRefs>
@@ -858,6 +891,7 @@
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-0099820_R-009982001" RefId="M-00FA_A-AF08-0A-0000_UP-0099820" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-0099821_R-009982101" RefId="M-00FA_A-AF08-0A-0000_UP-0099821" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-0099822_R-009982201" RefId="M-00FA_A-AF08-0A-0000_UP-0099822" />
+              <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-0099823_R-009982301" RefId="M-00FA_A-AF08-0A-0000_UP-0099823" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_P-9900100_R-990010001" RefId="M-00FA_A-AF08-0A-0000_P-9900100" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_P-9900101_R-990010101" RefId="M-00FA_A-AF08-0A-0000_P-9900101" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_P-9900103_R-990010301" RefId="M-00FA_A-AF08-0A-0000_P-9900103" />
@@ -952,6 +986,7 @@
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2000072_R-200007201" RefId="M-00FA_A-AF08-0A-0000_UP-2000072" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2000073_R-200007301" RefId="M-00FA_A-AF08-0A-0000_UP-2000073" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2000074_R-200007401" RefId="M-00FA_A-AF08-0A-0000_UP-2000074" />
+              <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2000075_R-200007501" RefId="M-00FA_A-AF08-0A-0000_UP-2000075" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2100001_R-210000101" RefId="M-00FA_A-AF08-0A-0000_UP-2100001" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2100003_R-210000301" RefId="M-00FA_A-AF08-0A-0000_UP-2100003" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2100004_R-210000401" RefId="M-00FA_A-AF08-0A-0000_UP-2100004" />
@@ -989,6 +1024,8 @@
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2200001_R-220000101" RefId="M-00FA_A-AF08-0A-0000_UP-2200001" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2200002_R-220000201" RefId="M-00FA_A-AF08-0A-0000_UP-2200002" />
               <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2200003_R-220000301" RefId="M-00FA_A-AF08-0A-0000_UP-2200003" />
+              <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101" RefId="M-00FA_A-AF08-0A-0000_UP-2300001" />
+              <ParameterRef Id="M-00FA_A-AF08-0A-0000_UP-2300002_R-230000201" RefId="M-00FA_A-AF08-0A-0000_UP-2300002" />
             </ParameterRefs>
             <ParameterCalculations>
               <ParameterCalculation Id="M-00FA_A-AF08-0A-0000_PC-9900001" Language="JavaScript" Name="UCT_UctImportParamReset" LRTransformationFunc="uctParamResetResult" RLTransformationFunc="uctParamResetNothing">
@@ -1148,11 +1185,11 @@
                 </LdCtrlCompareProp>
               </LoadProcedure>
               <LoadProcedure MergeId="2">
-                <LdCtrlRelSegment LsmIdx="4" Size="203" Mode="1" Fill="0" AppliesTo="full" />
-                <LdCtrlRelSegment LsmIdx="4" Size="203" Mode="0" Fill="0" AppliesTo="par" />
+                <LdCtrlRelSegment LsmIdx="4" Size="206" Mode="1" Fill="0" AppliesTo="full" />
+                <LdCtrlRelSegment LsmIdx="4" Size="206" Mode="0" Fill="0" AppliesTo="par" />
               </LoadProcedure>
               <LoadProcedure MergeId="4">
-                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="203" Verify="true" AppliesTo="full,par" />
+                <LdCtrlWriteRelMem ObjIdx="4" Offset="0" Size="206" Verify="true" AppliesTo="full,par" />
               </LoadProcedure>
               <LoadProcedure MergeId="7">
                 <LdCtrlLoadImageProp ObjIdx="4" PropId="27" />
@@ -1168,10 +1205,10 @@
               <Message Id="M-00FA_A-AF08-0A-0000_M-9900001" Name="UCT_InvalidTransferString" Text="无效或不完整的 OpenKNX ConfigTransfer 字符串。至少应以 &quot;OpenKNX,&quot; 开头并以 &quot;§;OpenKNX&quot; 结尾。" />
             </Messages>
             <Script>
-var baseModuleIdPrefix = ["BASE","UCT","BPS","BUZ","DSP"];
+var baseModuleIdPrefix = ["BASE","UCT","BPS","BUZ","DSP","NTC"];
 
 var uctVersionInformation = [0xAF08, 0xA];
-var uctModuleOrder = ["BASE","BPS","BUZ","DSP"];
+var uctModuleOrder = ["BASE","BPS","BUZ","DSP","NTC"];
 
 var uctChannelParams = {
 "BASE": {
@@ -1183,8 +1220,8 @@ var uctChannelParams = {
 "BPS": {
   "version": 0x2,
   "share": {
-    "names": ["ResetTime","PowerSupply1ChangeSend","PowerSupply2ChangeSend","BusVoltageChangeSend","BusCurrentChangeSend","BusLoadChangeSend","AuxVoltageChangeSend","AuxCurrentChangeSend","TemperatureChangeSend","PowerSupply1SendCyclicBase","PowerSupply1SendCyclicTime","PowerSupply2SendCyclicBase","PowerSupply2SendCyclicTime","BusVoltageSendMinChangePercent","BusVoltageSendMinChangeAbsolute","BusVoltageSendCyclicBase","BusVoltageSendCyclicTime","BusCurrentSendMinChangePercent","BusCurrentSendMinChangeAbsolute","BusCurrentSendCyclicBase","BusCurrentSendCyclicTime","BusLoadSendMinChangePercent","BusLoadSendMinChangeAbsolute","BusLoadSendCyclicBase","BusLoadSendCyclicTime","AuxVoltageSendMinChangePercent","AuxVoltageSendMinChangeAbsolute","AuxVoltageSendCyclicBase","AuxVoltageSendCyclicTime","AuxCurrentSendMinChangePercent","AuxCurrentSendMinChangeAbsolute","AuxCurrentSendCyclicBase","AuxCurrentSendCyclicTime","TemperatureSendMinChangePercent","TemperatureSendMinChangeAbsolute","TemperatureSendCyclicBase","TemperatureSendCyclicTime","SC8815BusCurrent","SC8815AuxVoltage","SC8815AuxCurrent","SC8815AuxEnabled","InputVoltageChangeSend","InputVoltageSendMinChangePercent","InputVoltageSendMinChangeAbsolute","InputVoltageSendCyclicBase","InputVoltageSendCyclicTime","InputCurrentChangeSend","InputCurrentSendMinChangePercent","InputCurrentSendMinChangeAbsolute","InputCurrentSendCyclicBase","InputCurrentSendCyclicTime","SC8815Frequency","AuxTemperatureChangeSend","AuxTemperatureSendMinChangePercent","AuxTemperatureSendMinChangeAbsolute","AuxTemperatureSendCyclicBase","AuxTemperatureSendCyclicTime","AuxInputVoltageChangeSend","AuxInputVoltageSendMinChangePercent","AuxInputVoltageSendMinChangeAbsolute","AuxInputVoltageSendCyclicBase","AuxInputVoltageSendCyclicTime","AuxInputCurrentChangeSend","AuxInputCurrentSendMinChangePercent","AuxInputCurrentSendMinChangeAbsolute","AuxInputCurrentSendCyclicBase","AuxInputCurrentSendCyclicTime","AuxSC8815Frequency","AuxLoadChangeSend","AuxLoadSendMinChangePercent","AuxLoadSendMinChangeAbsolute","AuxLoadSendCyclicBase","AuxLoadSendCyclicTime","AuxResetTime"],
-    "defaults": [10,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,640,24,960,0,0,5,0,0,0,0,5,0,0,0,300,0,5,0,0,0,0,5,0,0,0,0,5,0,0,0,300,0,5,0,0,0,10]
+    "names": ["ResetTime","PowerSupply1ChangeSend","PowerSupply2ChangeSend","BusVoltageChangeSend","BusCurrentChangeSend","BusLoadChangeSend","AuxVoltageChangeSend","AuxCurrentChangeSend","TemperatureChangeSend","PowerSupply1SendCyclicBase","PowerSupply1SendCyclicTime","PowerSupply2SendCyclicBase","PowerSupply2SendCyclicTime","BusVoltageSendMinChangePercent","BusVoltageSendMinChangeAbsolute","BusVoltageSendCyclicBase","BusVoltageSendCyclicTime","BusCurrentSendMinChangePercent","BusCurrentSendMinChangeAbsolute","BusCurrentSendCyclicBase","BusCurrentSendCyclicTime","BusLoadSendMinChangePercent","BusLoadSendMinChangeAbsolute","BusLoadSendCyclicBase","BusLoadSendCyclicTime","AuxVoltageSendMinChangePercent","AuxVoltageSendMinChangeAbsolute","AuxVoltageSendCyclicBase","AuxVoltageSendCyclicTime","AuxCurrentSendMinChangePercent","AuxCurrentSendMinChangeAbsolute","AuxCurrentSendCyclicBase","AuxCurrentSendCyclicTime","TemperatureSendMinChangePercent","TemperatureSendMinChangeAbsolute","TemperatureSendCyclicBase","TemperatureSendCyclicTime","SC8815BusCurrent","SC8815AuxVoltage","SC8815AuxCurrent","SC8815AuxEnabled","InputVoltageChangeSend","InputVoltageSendMinChangePercent","InputVoltageSendMinChangeAbsolute","InputVoltageSendCyclicBase","InputVoltageSendCyclicTime","InputCurrentChangeSend","InputCurrentSendMinChangePercent","InputCurrentSendMinChangeAbsolute","InputCurrentSendCyclicBase","InputCurrentSendCyclicTime","SC8815Frequency","AuxTemperatureChangeSend","AuxTemperatureSendMinChangePercent","AuxTemperatureSendMinChangeAbsolute","AuxTemperatureSendCyclicBase","AuxTemperatureSendCyclicTime","AuxInputVoltageChangeSend","AuxInputVoltageSendMinChangePercent","AuxInputVoltageSendMinChangeAbsolute","AuxInputVoltageSendCyclicBase","AuxInputVoltageSendCyclicTime","AuxInputCurrentChangeSend","AuxInputCurrentSendMinChangePercent","AuxInputCurrentSendMinChangeAbsolute","AuxInputCurrentSendCyclicBase","AuxInputCurrentSendCyclicTime","AuxSC8815Frequency","AuxLoadChangeSend","AuxLoadSendMinChangePercent","AuxLoadSendMinChangeAbsolute","AuxLoadSendCyclicBase","AuxLoadSendCyclicTime","AuxResetTime","RunLedBlink"],
+    "defaults": [10,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,5,0,0,0,640,24,960,0,0,5,0,0,0,0,5,0,0,0,300,0,5,0,0,0,0,5,0,0,0,0,5,0,0,0,300,0,5,0,0,0,10,2]
     }},
 "BUZ": {
   "version": 0x1,
@@ -1197,6 +1234,12 @@ var uctChannelParams = {
   "share": {
     "names": ["Enabled","BacklightTimeout","Brightness"],
     "defaults": [1,0,100]
+    }},
+"NTC": {
+  "version": 0x1,
+  "share": {
+    "names": ["Channels","AlarmC"],
+    "defaults": [1,85]
     }}
 };
 
@@ -2534,6 +2577,7 @@ function uctParamResetNothing(input, output, context) {
                     <Row Id="M-00FA_A-AF08-0A-0000_PB-15_R-3" Name="BASE_Row3" />
                     <Row Id="M-00FA_A-AF08-0A-0000_PB-15_R-4" Name="BASE_Row4" />
                     <Row Id="M-00FA_A-AF08-0A-0000_PB-15_R-5" Name="BASE_Row5" />
+                    <Row Id="M-00FA_A-AF08-0A-0000_PB-15_R-6" Name="BASE_Row6" />
                   </Rows>
                   <Columns>
                     <Column Id="M-00FA_A-AF08-0A-0000_PB-15_C-1" Name="BASE_Col1" Width="2%" />
@@ -2552,14 +2596,18 @@ function uctParamResetNothing(input, output, context) {
                   <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-0099821_R-009982101" Cell="4,2" HelpContext="BASE-Modul-aktivieren" />
                   <!-- ParameterRefRef BASE_ModuleEnabled_DSP '电源显示屏'-->
                   <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-0099822_R-009982201" Cell="5,2" HelpContext="BASE-Modul-aktivieren" />
+                  <!-- ParameterRefRef BASE_ModuleEnabled_NTC 'NTC 温度检测'-->
+                  <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-0099823_R-009982301" Cell="6,2" HelpContext="BASE-Modul-aktivieren" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-30" Text="配置传输" Cell="2,3" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-31" Text="SC8815 电源" Cell="3,3" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-32" Text="蜂鸣器报警" Cell="4,3" />
                   <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-33" Text="电源显示屏" Cell="5,3" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-34" Text="0.5" Cell="2,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-35" Text="0.2" Cell="3,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-36" Text="0.1" Cell="4,4" />
-                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-37" Text="0.1" Cell="5,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-34" Text="NTC 温度检测" Cell="6,3" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-35" Text="0.5" Cell="2,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-36" Text="0.2" Cell="3,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-37" Text="0.1" Cell="4,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-38" Text="0.1" Cell="5,4" />
+                  <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="0.1" Cell="6,4" />
                 </ParameterBlock>
                 <!-- 以下参数始终隐藏 -->
                 <!-- ParameterRefRef BASE_ShowModuleSyncButton '显示“模块对账”按钮？'-->
@@ -2567,10 +2615,10 @@ function uctParamResetNothing(input, output, context) {
                 <!-- choose BASE_ShowModuleSyncButton '显示“模块对账”按钮？'-->
                 <choose ParamRefId="M-00FA_A-AF08-0A-0000_P-0099900_R-009990001">
                   <when test="0">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-38" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-39" Text="与设备对账" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-40" Text="本应用支持在多种设备上使用。个别模块可能与所连接的硬件有关。" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-41" Text="在设备完成编程（物理地址 + 应用）之后，即可与硬件的能力进行对账：" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-40" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-41" Text="与设备对账" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-42" Text="本应用支持在多种设备上使用。个别模块可能与所连接的硬件有关。" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-43" Text="在设备完成编程（物理地址 + 应用）之后，即可与硬件的能力进行对账：" />
                     <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-16" Inline="true" Layout="Grid">
                       <Rows>
                         <Row Id="M-00FA_A-AF08-0A-0000_PB-16_R-1" />
@@ -2584,25 +2632,25 @@ function uctParamResetNothing(input, output, context) {
                       </Columns>
                       <Button Id="M-00FA_A-AF08-0A-0000_B-1000001" Text="停用不支持的模块" Name="BASE_UnsupportedModules" Cell="1,2" EventHandler="BASE_getUnsupportedEtsModules" EventHandlerParameters="{&quot;Sync&quot;: 0}" EventHandlerOnline="ConnectionOriented" />
                       <Button Id="M-00FA_A-AF08-0A-0000_B-1000002" Text="全部模块完全对账" Name="BASE_SyncModules" Cell="2,2" EventHandler="BASE_getUnsupportedEtsModules" EventHandlerParameters="{&quot;Sync&quot;: 1}" EventHandlerOnline="ConnectionOriented" />
-                      <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-42" Cell="1,3" Text="不支持的模块会被隐藏。用户已隐藏的模块保持隐藏。" />
-                      <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-43" Cell="2,3" Text="受支持和不支持的模块都会参与对账。用户所做的选择会被覆盖。" />
+                      <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-44" Cell="1,3" Text="不支持的模块会被隐藏。用户已隐藏的模块保持隐藏。" />
+                      <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-45" Cell="2,3" Text="受支持和不支持的模块都会参与对账。用户所做的选择会被覆盖。" />
                     </ParameterBlock>
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-44" Text="&#xA;" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-46" Text="&#xA;" />
                   </when>
                 </choose>
               </ParameterBlock>
               <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-17" Name="BASE_Docu" Text="帮助" Icon="help-circle-outline" HelpContext="BASE-OpenKNX">
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-45" Text="文档" UIHint="Headline" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-46" Text="文档以上下文相关帮助的形式提供，参见屏幕下部的文字。" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-47" Text="如果没有显示文档，需要在 ETS 工具栏中通过&#xA;“(?) 上下文帮助”按钮启用。" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-48" Text="" UIHint="HorizontalRuler" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-49" Text="ETS 小提示" UIHint="Headline" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-50" Text="如果多个通道需要相同的配置，可以按住 STRG 键用鼠标同时选中各自的相同页面。" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-51" Text="所做的配置会应用到所有选中的通道。" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-52" Text="" UIHint="HorizontalRuler" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-53" Text="开源软件的使用" UIHint="Headline" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-54" Text="OpenKNX 使用 PSA 算法进行太阳位置计算，该算法以 CC BY 4.0 许可证发布。" />
-                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-55" Text="更多信息见 https://www.sciencedirect.com/science/article/pii/S0038092X20311488?via%3Dihub。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-47" Text="文档" UIHint="Headline" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-48" Text="文档以上下文相关帮助的形式提供，参见屏幕下部的文字。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-49" Text="如果没有显示文档，需要在 ETS 工具栏中通过&#xA;“(?) 上下文帮助”按钮启用。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-50" Text="" UIHint="HorizontalRuler" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-51" Text="ETS 小提示" UIHint="Headline" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-52" Text="如果多个通道需要相同的配置，可以按住 STRG 键用鼠标同时选中各自的相同页面。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-53" Text="所做的配置会应用到所有选中的通道。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-54" Text="" UIHint="HorizontalRuler" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-55" Text="开源软件的使用" UIHint="Headline" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-56" Text="OpenKNX 使用 PSA 算法进行太阳位置计算，该算法以 CC BY 4.0 许可证发布。" />
+                <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-57" Text="更多信息见 https://www.sciencedirect.com/science/article/pii/S0038092X20311488?via%3Dihub。" />
               </ParameterBlock>
             </Channel>
             <!-- choose BASE_ModuleEnabled_UCT '配置传输'-->
@@ -2610,22 +2658,22 @@ function uctParamResetNothing(input, output, context) {
               <when test="1">
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-UCT" Number="UCT" Name="UCT_ConfigTransfer" Text="配置传输" Icon="ofm-configtransfer">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-18" Name="UCT_ConfigTransfer-Intro" Text="说明与限制" Icon="alert-outline" HelpContext="UCT-Bekannte-Limitationen">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-56" Text="配置传输" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-58" Text="配置传输" UIHint="Headline" />
                     <!--Replaced %ModuleVersion% by '0.5'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-57" Text="版本：0.5" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-58" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-59" Text="使用说明" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-60" Text="强烈建议定期创建备份！&#xD;&#xA;ETS 的“撤销”功能不足以覆盖通道传输操作带来的全部参数变更。" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-61" Text="这些操作可能耗时很长；极端情况下，用户界面会有数分钟不再响应输入！" UIHint="Information" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-62" Text="配置传输与所涉及的 OpenKNX 模块相互独立。与特定 OpenKNX 模块及模块版本的兼容性说明，请参阅技术文档（见 &quot;OFM-ConfigTransfer&quot;）。" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-63" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-64" Text="已知限制" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-59" Text="版本：0.5" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-60" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-61" Text="使用说明" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-62" Text="强烈建议定期创建备份！&#xD;&#xA;ETS 的“撤销”功能不足以覆盖通道传输操作带来的全部参数变更。" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-63" Text="这些操作可能耗时很长；极端情况下，用户界面会有数分钟不再响应输入！" UIHint="Information" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-64" Text="配置传输与所涉及的 OpenKNX 模块相互独立。与特定 OpenKNX 模块及模块版本的兼容性说明，请参阅技术文档（见 &quot;OFM-ConfigTransfer&quot;）。" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-65" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-66" Text="已知限制" UIHint="Headline" />
                     <!-- show HelpContext="UCT-Bekannte-Limitationen" -->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-65" Text="参见上下文帮助（必要时请展开）或应用说明文档" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-67" Text="参见上下文帮助（必要时请展开）或应用说明文档" />
                     <!-- show HelpContext="UCT-Bekannte-Limitationen" -->
                   </ParameterBlock>
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-19" Name="UCT_ConfigTransfer-Copy" Text="通道复制" Icon="card-multiple-outline" HelpContext="UCT-Kanalkopie">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-66" Text="通道复制" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-68" Text="通道复制" UIHint="Headline" />
                     <!--
                 <Parameter Id="%AID%_P-%TT%00300" Name="CopyModul"     ParameterType="%AID%_PT-ModuleSelector" Text="Modul"                 Value="0"   />
                 <Parameter Id="%AID%_P-%TT%00301" Name="CopySource"    ParameterType="%AID%_PT-ModuleChannel"  Text="Quell-Kanal "          Value="1"   />
@@ -2648,7 +2696,7 @@ function uctParamResetNothing(input, output, context) {
                     </choose>
                   </ParameterBlock>
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-20" Name="UCT_ConfigTransfer-Swap" Text="通道交换" Icon="folder-swap-outline--like-card--2" HelpContext="UCT-Kanaltausch">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-67" Text="通道交换" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-69" Text="通道交换" UIHint="Headline" />
                     <!--
                 <Parameter Id="%AID%_P-%TT%00500" Name="SwapModul"             ParameterType="%AID%_PT-ModuleSelectorWithChannels"          Text="Modul"                 Value="255" />
                 <Parameter Id="%AID%_P-%TT%00501" Name="SwapChannelA"          ParameterType="%AID%_PT-ModuleChannel"                       Text="Quell-Kanal"           Value="1"   />
@@ -2664,7 +2712,7 @@ function uctParamResetNothing(input, output, context) {
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900501_R-990050101" IndentLevel="1" />
                         <!-- ParameterRefRef UCT_SwapChannelB '通道 B'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900502_R-990050201" IndentLevel="1" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-68" Text="通信对象不会被交换！" UIHint="Information" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-70" Text="通信对象不会被交换！" UIHint="Information" />
                         <Button Id="M-00FA_A-AF08-0A-0000_B-9900500" Text="交换" EventHandler="uctBtnSwap" EventHandlerParameters="{ &quot;p_moduleSelection&quot;:&quot;UCT_SwapModul&quot;, &quot;p_channelA&quot;:&quot;UCT_SwapChannelA&quot;, &quot;p_channelB&quot;:&quot;UCT_SwapChannelB&quot;, &quot;p_messageOutput&quot;:&quot;UCT_SwapUserLog&quot; }" />
                         <!-- ParameterRefRef UCT_SwapUserLog '交换结果'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900503_R-990050301" />
@@ -2672,7 +2720,7 @@ function uctParamResetNothing(input, output, context) {
                     </choose>
                   </ParameterBlock>
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-21" Name="UCT_ConfigTransfer-Reset" Text="默认值" Icon="card-remove-outline" HelpContext="UCT-Standardwerte">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-69" Text="默认值" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-71" Text="默认值" UIHint="Headline" />
                     <!--
                 <Parameter Id="%AID%_P-%TT%00400" Name="ResetModul"    ParameterType="%AID%_PT-ModuleSelector" Text="Modul"                 Value="0"   />
                 <Parameter Id="%AID%_P-%TT%00401" Name="ResetChannel"  ParameterType="%AID%_PT-ModuleChannel"  Text="Kanal"                 Value="1"   />
@@ -2692,36 +2740,36 @@ function uctParamResetNothing(input, output, context) {
                     </choose>
                   </ParameterBlock>
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-22" Name="UCT_ConfigTransfer-Import" Text="导入" Icon="import" HelpContext="UCT-Import">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-70" Text="导入" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-72" Text="导入" UIHint="Headline" />
                     <!--
                 <Parameter Id="%AID%_P-%TT%00100" Name="ImportInput"   ParameterType="%AID%_PT-TextMaxLen"     Text="Export-String"         Value=""    />
                 <Parameter Id="%AID%_P-%TT%00101" Name="ImportTarget"  ParameterType="%AID%_PT-ImportTarget"   Text="Import-Ziel"           Value="255" />
                 <Parameter Id="%AID%_P-%TT%00102" Name="ImportCheck"   ParameterType="%AID%_PT-ImportCheck"    Text="Kompatiblitätsprüfung" Value="0"   />
                 <Parameter Id="%AID%_P-%TT%00103" Name="ImportUserLog" ParameterType="%AID%_PT-Text32KiB"      Text="Import-Resultat"       Value=""    />
                 -->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-71" Text="1. 输入传输字符串" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-73" Text="1. 输入传输字符串" UIHint="Headline" />
                     <!-- ParameterRefRef UCT_ImportInput '传输字符串'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900100_R-990010001" HelpContext="UCT-Transfer-String" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-72" Text="2. 选择导入目标" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-74" Text="2. 选择导入目标" UIHint="Headline" />
                     <!-- ParameterRefRef UCT_ImportTarget '导入目标'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900101_R-990010101" HelpContext="UCT-Import-Ziel" />
                     <!-- choose UCT_ImportTarget '导入目标'-->
                     <choose ParamRefId="M-00FA_A-AF08-0A-0000_P-9900101_R-990010101">
                       <when test="!=255">
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-73" Text="3. 执行" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-75" Text="3. 执行" UIHint="Headline" />
                         <Button Id="M-00FA_A-AF08-0A-0000_B-9900100" Text="导入" EventHandler="uctBtnImport" EventHandlerParameters="{ &quot;p_importLine&quot;:&quot;UCT_ImportInput&quot;, &quot;p_channelTarget&quot;:&quot;UCT_ImportTarget&quot;, &quot;p_messageOutput&quot;:&quot;UCT_ImportUserLog&quot; }" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-74" Text="4. 检查结果" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-76" Text="4. 检查结果" UIHint="Headline" />
                         <!-- ParameterRefRef UCT_ImportUserLog '导入结果'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_P-9900103_R-990010301" HelpContext="UCT-Import-Resultat" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-75" Text="5. 后续处理" UIHint="Headline" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-76" Text="通信对象（KO）无法被导入，之后需手动配置：" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-77" Text="a) 与组地址的连接" />
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-78" Text="b) 单独调整的通信标志（如有需要，或导入前已存在）" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-77" Text="5. 后续处理" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-78" Text="通信对象（KO）无法被导入，之后需手动配置：" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-79" Text="a) 与组地址的连接" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-80" Text="b) 单独调整的通信标志（如有需要，或导入前已存在）" />
                       </when>
                     </choose>
                   </ParameterBlock>
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-23" Name="UCT_ConfigTransfer-Export" Text="导出" Icon="export" HelpContext="UCT-Export">
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-79" Text="导出" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-81" Text="导出" UIHint="Headline" />
                     <!--
                 <Parameter Id="%AID%_P-%TT%00200" Name="ExportModul"   ParameterType="%AID%_PT-ModuleSelector" Text="Modul"                 Value="0"   />
                 <Parameter Id="%AID%_P-%TT%00201" Name="ExportSource"  ParameterType="%AID%_PT-ExportSource"   Text="Inhalt/Kanal"          Value="0"   />
@@ -2741,10 +2789,10 @@ function uctParamResetNothing(input, output, context) {
                         <!-- choose UCT_ExportParamSelection '参数选择'-->
                         <choose ParamRefId="M-00FA_A-AF08-0A-0000_P-9900205_R-990020501">
                           <when test="1">
-                            <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-80" Text="可能导致导出内容显著变大！&#xD;&#xA;被隐藏的设置不产生任何作用，但可能降低与其他模块版本的兼容性。" UIHint="Information" />
+                            <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-82" Text="可能导致导出内容显著变大！&#xD;&#xA;被隐藏的设置不产生任何作用，但可能降低与其他模块版本的兼容性。" UIHint="Information" />
                           </when>
                           <when test="2">
-                            <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-81" Text="可能导致导出内容显著变大！&#xD;&#xA;在导入到默认值已变化的模块版本时可能会有帮助。" UIHint="Information" />
+                            <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-83" Text="可能导致导出内容显著变大！&#xD;&#xA;在导入到默认值已变化的模块版本时可能会有帮助。" UIHint="Information" />
                           </when>
                         </choose>
                         <!-- ParameterRefRef UCT_ExportFormat '格式'-->
@@ -2768,20 +2816,23 @@ function uctParamResetNothing(input, output, context) {
                   <!-- ============ 页面 1：SC8815 总线电源 ============ -->
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-24" Name="BPS_BusSettings" Text="SC8815 总线电源" Icon="cog-outline" ShowInComObjectTree="true">
                     <!--Replaced %ModuleVersion% by '0.2'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-82" Text="SC8815 总线电源 版本 0.2" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-83" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-84" Text="设置" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-84" Text="SC8815 总线电源 版本 0.2" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-85" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-86" Text="设置" UIHint="Headline" />
                     <!-- ParameterRefRef BPS_ResetTime '总线复位时间'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000001_R-200000101" IndentLevel="1" HelpContext="BPS-Resetzeit" />
                     <!-- Reset Time -->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-85" Text="SC8815 设置" UIHint="Headline" />
+                    <!-- ParameterRefRef BPS_RunLedBlink '系统运行指示灯闪烁时间'-->
+                    <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000075_R-200007501" IndentLevel="1" HelpContext="BPS-RunLedBlink" />
+                    <!-- 系统运行指示灯闪烁时间（0 = 不运行） -->
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-87" Text="SC8815 设置" UIHint="Headline" />
                     <!-- ParameterRefRef BPS_SC8815BusCurrent '总线电源电流'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000038_R-200003801" IndentLevel="1" HelpContext="BPS-SC8815-Busstrom" />
                     <!-- 总线电源电流上限 -->
                     <!-- ParameterRefRef BPS_SC8815Frequency '开关频率'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000052_R-200005201" IndentLevel="1" HelpContext="BPS-SC8815-Frequenz" />
                     <!-- 开关频率 150/300/450 kHz -->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-86" Text="输入" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-88" Text="输入" UIHint="Headline" />
                     <!-- 发送开关必须无条件可见（放在 choose 之外），ETS 才能求值下面的条件 -->
                     <!-- ParameterRefRef BPS_InputVoltageChangeSend '发送总线电源输入电压'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000042_R-200004201" IndentLevel="1" HelpContext="BPS-Eingangsspannung-senden" />
@@ -2803,7 +2854,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-25_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-25_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-87" Text="   周期发送总线电源输入电压&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-89" Text="   周期发送总线电源输入电压&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_InputVoltageSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000046_R-200004601" Cell="1,3" />
                           <!-- ParameterRefRef BPS_InputVoltageSendCyclicBase '时间基准'-->
@@ -2834,7 +2885,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-26_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-26_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-88" Text="   周期发送总线电源输入电流&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-90" Text="   周期发送总线电源输入电流&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_InputCurrentSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000051_R-200005101" Cell="1,3" />
                           <!-- ParameterRefRef BPS_InputCurrentSendCyclicBase '时间基准'-->
@@ -2845,7 +2896,7 @@ function uctParamResetNothing(input, output, context) {
                         <!-- KO 32: 总线电源输入电流 -->
                       </when>
                     </choose>
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-89" Text="输出" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-91" Text="输出" UIHint="Headline" />
                     <!-- ParameterRefRef BPS_PowerSupply1ChangeSend '发送总线电源状态'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000002_R-200000201" IndentLevel="1" HelpContext="BPS-Status-Netzteil-senden" />
                     <!-- 发送总线电源状态 -->
@@ -2863,7 +2914,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-27_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-27_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-90" Text="   周期发送电源1状态&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-92" Text="   周期发送电源1状态&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_PowerSupply1SendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000011_R-200001101" Cell="1,3" />
                           <!-- ParameterRefRef BPS_PowerSupply1SendCyclicBase '时间基准'-->
@@ -2895,7 +2946,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-28_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-28_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-91" Text="   周期发送总线电压&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-93" Text="   周期发送总线电压&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_BusVoltageSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000017_R-200001701" Cell="1,3" />
                           <!-- ParameterRefRef BPS_BusVoltageSendCyclicBase '时间基准'-->
@@ -2926,7 +2977,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-29_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-29_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-92" Text="   周期发送总线电流&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-94" Text="   周期发送总线电流&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_BusCurrentSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000021_R-200002101" Cell="1,3" />
                           <!-- ParameterRefRef BPS_BusCurrentSendCyclicBase '时间基准'-->
@@ -2957,7 +3008,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-30_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-30_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-93" Text="   周期发送总线负载&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-95" Text="   周期发送总线负载&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_BusLoadSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000025_R-200002501" Cell="1,3" />
                           <!-- ParameterRefRef BPS_BusLoadSendCyclicBase '时间基准'-->
@@ -2989,7 +3040,7 @@ function uctParamResetNothing(input, output, context) {
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-31_C-3" Name="BPS_Col3" Width="15%" />
                             <Column Id="M-00FA_A-AF08-0A-0000_PB-31_C-4" Name="BPS_Col4" Width="20%" />
                           </Columns>
-                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-94" Text="   周期发送总线电源温度&#xA;   (0 = 不发送)" Cell="1,2" />
+                          <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-96" Text="   周期发送总线电源温度&#xA;   (0 = 不发送)" Cell="1,2" />
                           <!-- ParameterRefRef BPS_TemperatureSendCyclicTime '时间'-->
                           <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000037_R-200003701" Cell="1,3" />
                           <!-- ParameterRefRef BPS_TemperatureSendCyclicBase '时间基准'-->
@@ -3016,16 +3067,16 @@ function uctParamResetNothing(input, output, context) {
                    “辅助电源复位时间”放在使能后的“SC8815 设置”里（第一个参数）。 -->
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-32" Name="BPS_AuxSettings" Text="SC8815 辅助电源" Icon="cog-outline" ShowInComObjectTree="true">
                     <!--Replaced %ModuleVersion% by '0.2'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-95" Text="SC8815 辅助电源 版本 0.2" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-96" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-97" Text="使能" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-97" Text="SC8815 辅助电源 版本 0.2" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-98" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-99" Text="使能" UIHint="Headline" />
                     <!-- ParameterRefRef BPS_SC8815AuxEnabled 'SC8815 辅助电源使能'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000041_R-200004101" IndentLevel="1" HelpContext="BPS-SC8815-Aktiv" />
                     <!-- SC8815 辅助电源使能 -->
                     <!-- choose BPS_SC8815AuxEnabled 'SC8815 辅助电源使能'-->
                     <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-2000041_R-200004101">
                       <when test="1">
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-98" Text="SC8815 设置" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-100" Text="SC8815 设置" UIHint="Headline" />
                         <!-- ParameterRefRef BPS_AuxResetTime '辅助电源复位时间'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000074_R-200007401" IndentLevel="1" HelpContext="BPS-Resetzeit" />
                         <!-- 辅助电源复位时间（独立于总线复位时间） -->
@@ -3038,7 +3089,7 @@ function uctParamResetNothing(input, output, context) {
                         <!-- ParameterRefRef BPS_AuxSC8815Frequency '开关频率'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000068_R-200006801" IndentLevel="1" HelpContext="BPS-SC8815-Hilfsfrequenz" />
                         <!-- 开关频率 -->
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-99" Text="输入" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-101" Text="输入" UIHint="Headline" />
                         <!-- ParameterRefRef BPS_AuxInputVoltageChangeSend '发送辅助电源输入电压'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000058_R-200005801" IndentLevel="1" HelpContext="BPS-Hilfseingangsspannung-senden" />
                         <!-- 发送辅助电源输入电压 -->
@@ -3059,7 +3110,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-33_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-33_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-100" Text="   周期发送辅助电源输入电压&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-102" Text="   周期发送辅助电源输入电压&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxInputVoltageSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000062_R-200006201" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxInputVoltageSendCyclicBase '时间基准'-->
@@ -3090,7 +3141,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-34_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-34_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-101" Text="   周期发送辅助电源输入电流&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-103" Text="   周期发送辅助电源输入电流&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxInputCurrentSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000067_R-200006701" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxInputCurrentSendCyclicBase '时间基准'-->
@@ -3101,7 +3152,7 @@ function uctParamResetNothing(input, output, context) {
                             <!-- KO 35: 辅助电源输入电流 -->
                           </when>
                         </choose>
-                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-102" Text="输出" UIHint="Headline" />
+                        <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-104" Text="输出" UIHint="Headline" />
                         <!-- ParameterRefRef BPS_PowerSupply2ChangeSend '发送辅助电源状态'-->
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000003_R-200000301" IndentLevel="1" HelpContext="BPS-Status-Hilfsnetzteil-senden" />
                         <!-- 发送辅助电源状态 -->
@@ -3119,7 +3170,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-35_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-35_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-103" Text="   周期发送辅助电源状态&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-105" Text="   周期发送辅助电源状态&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_PowerSupply2SendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000013_R-200001301" Cell="1,3" />
                               <!-- ParameterRefRef BPS_PowerSupply2SendCyclicBase '时间基准'-->
@@ -3151,7 +3202,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-36_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-36_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-104" Text="   周期发送辅助电压&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-106" Text="   周期发送辅助电压&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxVoltageSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000029_R-200002901" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxVoltageSendCyclicBase '时间基准'-->
@@ -3183,7 +3234,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-37_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-37_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-105" Text="   周期发送辅助电流&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-107" Text="   周期发送辅助电流&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxCurrentSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000033_R-200003301" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxCurrentSendCyclicBase '时间基准'-->
@@ -3215,7 +3266,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-38_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-38_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-106" Text="   周期发送辅助电源负载&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-108" Text="   周期发送辅助电源负载&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxLoadSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000073_R-200007301" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxLoadSendCyclicBase '时间基准'-->
@@ -3246,7 +3297,7 @@ function uctParamResetNothing(input, output, context) {
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-39_C-3" Name="BPS_Col3" Width="15%" />
                                 <Column Id="M-00FA_A-AF08-0A-0000_PB-39_C-4" Name="BPS_Col4" Width="20%" />
                               </Columns>
-                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-107" Text="   周期发送辅助电源温度&#xA;   (0 = 不发送)" Cell="1,2" />
+                              <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-109" Text="   周期发送辅助电源温度&#xA;   (0 = 不发送)" Cell="1,2" />
                               <!-- ParameterRefRef BPS_AuxTemperatureSendCyclicTime '时间'-->
                               <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2000057_R-200005701" Cell="1,3" />
                               <!-- ParameterRefRef BPS_AuxTemperatureSendCyclicBase '时间基准'-->
@@ -3278,14 +3329,14 @@ function uctParamResetNothing(input, output, context) {
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-BUZ" Number="BUZ" Name="BUZ_Main" Text="蜂鸣器报警" Icon="alert-outline" HelpContext="BUZ-Allgemein">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-40" Name="BUZ_BuzzerSettings" Text="蜂鸣器报警" Icon="alert-outline" ShowInComObjectTree="true" HelpContext="BUZ-Allgemein">
                     <!--Replaced %ModuleVersion% by '0.1'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-108" Text="蜂鸣器报警 版本 0.1" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-109" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-110" Text="设置" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-110" Text="蜂鸣器报警 版本 0.1" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-111" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-112" Text="设置" UIHint="Headline" />
                     <!-- ParameterRefRef BUZ_Enabled '启用蜂鸣器报警'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100001_R-210000101" IndentLevel="1" HelpContext="BUZ-Allgemein" />
                     <!-- ParameterRefRef BUZ_Frequency '报警频率'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100003_R-210000301" IndentLevel="1" HelpContext="BUZ-Frequenz" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-111" Text="总线电源故障点" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-113" Text="总线电源故障点" UIHint="Headline" />
                     <!-- ParameterRefRef BUZ_BusSC8815NoAnswer '总线 SC8815 无应答'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100004_R-210000401" IndentLevel="1" HelpContext="BUZ-Fehler" />
                     <!-- choose BUZ_BusSC8815NoAnswer '总线 SC8815 无应答'-->
@@ -3358,7 +3409,7 @@ function uctParamResetNothing(input, output, context) {
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100027_R-210002701" IndentLevel="2" HelpContext="BUZ-Rhythmus" />
                       </when>
                     </choose>
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-112" Text="辅助电源故障点" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-114" Text="辅助电源故障点" UIHint="Headline" />
                     <!-- ParameterRefRef BUZ_AuxSC8815NoAnswer '辅助 SC8815 无应答'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100012_R-210001201" IndentLevel="1" HelpContext="BUZ-Fehler" />
                     <!-- choose BUZ_AuxSC8815NoAnswer '辅助 SC8815 无应答'-->
@@ -3431,7 +3482,7 @@ function uctParamResetNothing(input, output, context) {
                         <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2100035_R-210003501" IndentLevel="2" HelpContext="BUZ-Rhythmus" />
                       </when>
                     </choose>
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-113" Text="通信对象" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-115" Text="通信对象" UIHint="Headline" />
                     <!-- ComObjectRefRef BUZ_Mute '蜂鸣器静音'-->
                     <ComObjectRefRef RefId="M-00FA_A-AF08-0A-0000_O-40_R-210000101" HelpContext="BUZ-Stumm" />
                     <!-- KO 40: 蜂鸣器静音 -->
@@ -3445,9 +3496,9 @@ function uctParamResetNothing(input, output, context) {
                 <Channel Id="M-00FA_A-AF08-0A-0000_CH-DSP" Number="DSP" Name="DSP_Main" Text="电源显示屏" Icon="remote-desktop" HelpContext="DSP-Anzeige">
                   <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-41" Name="DSP_DisplaySettings" Text="电源显示屏" Icon="remote-desktop" ShowInComObjectTree="true" HelpContext="DSP-Anzeige">
                     <!--Replaced %ModuleVersion% by '0.1'-->
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-114" Text="电源显示屏 版本 0.1" UIHint="Headline" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-115" Text="" UIHint="HorizontalRuler" />
-                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-116" Text="屏幕" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-116" Text="电源显示屏 版本 0.1" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-117" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-118" Text="屏幕" UIHint="Headline" />
                     <!-- ParameterRefRef DSP_Enabled '启用显示屏'-->
                     <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2200001_R-220000101" IndentLevel="1" HelpContext="DSP-Anzeige" />
                     <!-- ParameterRefRef DSP_Brightness '背光亮度'-->
@@ -3458,18 +3509,35 @@ function uctParamResetNothing(input, output, context) {
                 </Channel>
               </when>
             </choose>
+            <!-- choose BASE_ModuleEnabled_NTC 'NTC 温度检测'-->
+            <choose ParamRefId="M-00FA_A-AF08-0A-0000_UP-0099823_R-009982301">
+              <when test="1">
+                <Channel Id="M-00FA_A-AF08-0A-0000_CH-NTC" Number="NTC" Name="NTC_Main" Text="NTC 温度检测" Icon="thermometer" HelpContext="NTC-Allgemein">
+                  <ParameterBlock Id="M-00FA_A-AF08-0A-0000_PB-42" Name="NTC_NtcSettings" Text="NTC 温度检测" Icon="thermometer" ShowInComObjectTree="true" HelpContext="NTC-Allgemein">
+                    <!--Replaced %ModuleVersion% by '0.1'-->
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-119" Text="NTC 温度检测 版本 0.1" UIHint="Headline" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-120" Text="" UIHint="HorizontalRuler" />
+                    <ParameterSeparator Id="M-00FA_A-AF08-0A-0000_PS-121" Text="传感器" UIHint="Headline" />
+                    <!-- ParameterRefRef NTC_Channels 'NTC 路数'-->
+                    <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300001_R-230000101" IndentLevel="1" HelpContext="NTC-Kanaele" />
+                    <!-- ParameterRefRef NTC_AlarmC '过温告警阈值'-->
+                    <ParameterRefRef RefId="M-00FA_A-AF08-0A-0000_UP-2300002_R-230000201" IndentLevel="1" HelpContext="NTC-Alarm" />
+                  </ParameterBlock>
+                </Channel>
+              </when>
+            </choose>
           </Dynamic>
         </ApplicationProgram>
       </ApplicationPrograms>
       <Baggages>
         <Baggage TargetPath="A6\08" Name="ets.png" Id="M-00FA_BG-A6.5C08-ets.2Epng">
-          <FileInfo TimeInfo="2026-11-05T13:25:37.4684509Z" />
+          <FileInfo TimeInfo="2026-12-06T12:21:02.4417264Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Help_cn.zip" Id="M-00FA_BG-A6.5C08-Help.5Fcn.2Ezip">
-          <FileInfo TimeInfo="2026-11-05T13:25:38.5072232Z" />
+          <FileInfo TimeInfo="2026-12-06T12:21:02.9081104Z" />
         </Baggage>
         <Baggage TargetPath="A6\08" Name="Icons.zip" Id="M-00FA_BG-A6.5C08-Icons.2Ezip">
-          <FileInfo TimeInfo="2026-11-05T13:25:39.4225923Z" />
+          <FileInfo TimeInfo="2026-12-06T12:21:03.3683433Z" />
         </Baggage>
       </Baggages>
       <Hardware>

@@ -1,6 +1,6 @@
 #pragma once
 
-#define MAIN_Version "3cab617"
+#define MAIN_Version "3fe1fc0"
 #define KNX_Version "2.2.2+f6111d3"
 #define MODULE_BuzzerAlert_Version "0.1.0+7f065e1"
 #define MODULE_BuzzerAlert_Version_Major 0
@@ -17,7 +17,12 @@
 #define MODULE_FileTransferModule_Version_Minor 1
 #define MODULE_FileTransferModule_Version_Revision 5
 #define MODULE_FileTransferModule_ETS 1
-#define MODULE_PowerSupplyDisplay_Version "0.1.0+b9952e0"
+#define MODULE_NtcSensor_Version "0.1.0+c4ff124"
+#define MODULE_NtcSensor_Version_Major 0
+#define MODULE_NtcSensor_Version_Minor 1
+#define MODULE_NtcSensor_Version_Revision 0
+#define MODULE_NtcSensor_ETS 1
+#define MODULE_PowerSupplyDisplay_Version "0.1.0+bedbce7"
 #define MODULE_PowerSupplyDisplay_Version_Major 0
 #define MODULE_PowerSupplyDisplay_Version_Minor 1
 #define MODULE_PowerSupplyDisplay_Version_Revision 0

@@ -21,6 +21,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ParameterTypes/ParameterType" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ParameterTypes/ParameterType" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ParameterTypes/ParameterType" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ParameterTypes/ParameterType" prefix="NTC" />
             </ParameterTypes>
             <Parameters>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/Parameters/Parameter|//ApplicationProgram/Static/Parameters/Union" type="parameter" prefix="BASE" />
@@ -28,6 +29,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/Parameters/Parameter|//ApplicationProgram/Static/Parameters/Union" type="parameter" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/Parameters/Parameter|//ApplicationProgram/Static/Parameters/Union" type="parameter" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/Parameters/Parameter|//ApplicationProgram/Static/Parameters/Union" type="parameter" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/Parameters/Parameter|//ApplicationProgram/Static/Parameters/Union" type="parameter" prefix="NTC" />
             </Parameters>
             <ParameterRefs>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/ParameterRefs/ParameterRef" prefix="BASE" />
@@ -35,6 +37,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ParameterRefs/ParameterRef" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ParameterRefs/ParameterRef" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ParameterRefs/ParameterRef" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ParameterRefs/ParameterRef" prefix="NTC" />
             </ParameterRefs>
             <ParameterCalculations>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/ParameterCalculations/ParameterCalculation" prefix="BASE" />
@@ -42,6 +45,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ParameterCalculations/ParameterCalculation" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ParameterCalculations/ParameterCalculation" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ParameterCalculations/ParameterCalculation" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ParameterCalculations/ParameterCalculation" prefix="NTC" />
             </ParameterCalculations>
             <ParameterValidations>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/ParameterValidations/ParameterValidation" prefix="BASE" />
@@ -49,6 +53,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ParameterValidations/ParameterValidation" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ParameterValidations/ParameterValidation" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ParameterValidations/ParameterValidation" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ParameterValidations/ParameterValidation" prefix="NTC" />
             </ParameterValidations>
             <ComObjectTable>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/ComObjectTable/ComObject" prefix="BASE" />
@@ -56,6 +61,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectTable/ComObject" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectTable/ComObject" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ComObjectTable/ComObject" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectTable/ComObject" prefix="NTC" />
             </ComObjectTable>
             <ComObjectRefs>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/ComObjectRefs/ComObjectRef" prefix="BASE" />
@@ -63,6 +69,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectRefs/ComObjectRef" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectRefs/ComObjectRef" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/ComObjectRefs/ComObjectRef" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/ComObjectRefs/ComObjectRef" prefix="NTC" />
             </ComObjectRefs>
             <AddressTable MaxEntries="2047" />
             <AssociationTable MaxEntries="2047" />
@@ -91,6 +98,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/Messages/*" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/Messages/*" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/Messages/*" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/Messages/*" prefix="NTC" />
             </Messages>
             <Script>
               <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Static/Script/text()" prefix="BASE" />
@@ -98,6 +106,7 @@
               <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Static/Script/text()" prefix="BPS" />
               <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Static/Script/text()" prefix="BUZ" />
               <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Static/Script/text()" prefix="DSP" />
+              <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Static/Script/text()" prefix="NTC" />
             </Script>
             <Options TextParameterEncoding="iso-8859-15" SupportsExtendedMemoryServices="true" SupportsExtendedPropertyServices="true" />
           </Static>
@@ -107,6 +116,7 @@
             <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/ModuleDefs/*" prefix="BPS" />
             <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/ModuleDefs/*" prefix="BUZ" />
             <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/ModuleDefs/*" prefix="DSP" />
+            <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/ModuleDefs/*" prefix="NTC" />
           </ModuleDefs>
           <Dynamic>
             <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BASE" />
@@ -114,6 +124,7 @@
             <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BPS" />
             <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BUZ" />
             <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="DSP" />
+            <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="NTC" />
           </Dynamic>
         </ApplicationProgram>
       </ApplicationPrograms>
@@ -123,6 +134,7 @@
         <op:include href="../lib/OFM-SC8815PowerSupply/src/SC8815PowerSupplyModule.share.xml" xpath="//Manufacturer/Baggages/*" prefix="BPS" />
         <op:include href="../lib/OFM-BuzzerAlert/src/BuzzerAlertModule.share.xml" xpath="//Manufacturer/Baggages/*" prefix="BUZ" />
         <op:include href="../lib/OFM-PowerSupplyDisplay/src/PowerSupplyDisplay.share.xml" xpath="//Manufacturer/Baggages/*" prefix="DSP" />
+        <op:include href="../lib/OFM-NtcSensor/src/NtcSensorModule.share.xml" xpath="//Manufacturer/Baggages/*" prefix="NTC" />
       </Baggages>
       <Hardware>
         <Hardware Id="%HardwareId%" Name="OpenKNX-SC8815 总线电源 V10" SerialNumber="0xAF08" VersionNumber="1" BusCurrent="10" HasIndividualAddress="true" HasApplicationProgram="true">
